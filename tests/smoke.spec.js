@@ -1042,7 +1042,7 @@ test('AI-readable and sitemap files match current SEO positioning', async () => 
 
   const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
   const sitemapXsl = fs.readFileSync(path.join(rootDir, 'sitemap.xsl'), 'utf8');
-  expect(sitemap).toContain('<lastmod>2026-06-28</lastmod>');
+  expect(sitemap).toContain('<lastmod>2026-12-02</lastmod>');
   expect(sitemap).not.toContain('<lastmod>2026-05-24</lastmod>');
   expect((sitemap.match(/<url>/g) || []).length).toBe(4);
   expect(sitemap).toContain('<loc>https://arabinda07.github.io/</loc>');
