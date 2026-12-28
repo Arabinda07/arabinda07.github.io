@@ -11,8 +11,10 @@ Three pages, Home, Work and Writing. The text is the site; each page has one sur
 
 - One text size (15.5 px). Weight and colour do the ranking.
 - Links are never underlined. They are darker and heavier than the text around them.
-- Experience and projects are folder trees made of native `details`, so they open without script.
+- Experience and projects are folders made of native `details`, so they open without script. Each folder has one short branch line to its rows. Lines never join folders to each other or run beside open content.
 - Contact links are outline icons with 44 px targets. Their names show on hover and focus.
+- Taps show the site's own pressed look (accent text, soft row, slight shrink), never the browser's flash. The focus ring is for keyboards only.
+- Nothing moves unless asked: tabs, captions and buttons keep their place, a clicked row stays under the pointer when it closes, and fallback fonts match the web fonts' size.
 - No scroll reveals, no full-width scenes, no cards.
 
 ## Colours

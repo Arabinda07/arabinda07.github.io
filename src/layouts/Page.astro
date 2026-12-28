@@ -2,6 +2,7 @@
 import '../styles.css';
 import inter from '../fonts/inter.woff2?url';
 import tiro from '../fonts/tiro-bangla.woff2?url';
+import tiroItalic from '../fonts/tiro-bangla-italic.woff2?url';
 
 interface Props {
   path: string; title: string; description: string; graph?: object[]; empty?: boolean;
@@ -65,8 +66,7 @@ const contact = [
       if (theme === 'dark') document.querySelector('meta[name=theme-color]').content = '#1a1c1f';
     })();
   </script>
-  <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href={tiro} as="font" type="font/woff2" crossorigin />
+  {[inter, tiro, tiroItalic].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
   {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
 </head>
 <body>
@@ -74,7 +74,7 @@ const contact = [
   <header>
     <div class="who" id="who">
       <button class="fan" type="button" aria-expanded="false" aria-label="Fan out photos">
-        {photos.map((src, i) => <img {src} alt="" width="64" height="64" style={`--i:${i};${lean[i]}`} />).reverse()}
+        {photos.map((src, i) => <img {src} alt="" width="64" height="64" fetchpriority={i ? 'low' : 'high'} style={`--i:${i};${lean[i]}`} />).reverse()}
       </button>
       <Name class="name">Arabinda Saha</Name>
     </div>
@@ -96,10 +96,17 @@ const contact = [
   <div class="still" data-art={art} role="img" aria-label={artLabel}><canvas width="640" height={artHeight}></canvas></div>
   <div class="caption">
     <span><time id="clock"></time>{caption}</span>
-    <button type="button" id="theme" hidden></button>
-    <button type="button" id="motion" hidden></button>
+    <button type="button" id="theme" disabled><span class="to-night">Switch to night</span><span class="to-day">Switch to day</span></button>
+    {!empty && <button type="button" id="motion" disabled><span class="pause">Pause</span><span class="play">Play</span></button>}
   </div>
 </footer>
+<script is:inline>
+  // In the page itself, so the time does not wait for a file. After the footer: inside it, the caption would paint in two steps.
+  (() => {
+    const el = document.getElementById('clock'), tick = () => { const d = new Date(); el.dateTime = d.toISOString(); el.textContent = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' }) + ' IST'; };
+    tick(); setInterval(tick, 10000);
+  })();
+</script>
 {!empty && <script is:inline src={`/art/${art}-moving.js`}></script>}
 <script>import '../scripts/page.js';</script>
 </body>

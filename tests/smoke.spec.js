@@ -149,6 +149,42 @@ for (const url of PAGES) test(`contact icons on ${url} have names and full-size 
   for (const [i, name] of ['Email', 'LinkedIn', 'GitHub', 'Résumé'].entries()) { await expect(icons.nth(i)).toHaveAccessibleName(name); const b = await icons.nth(i).boundingBox(); expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(44); }
 });
 
+for (const width of [390, 1440]) test(`nothing jumps between tabs, before the script, or when labels change at ${width}`, async ({ page, browser }) => {
+  await page.setViewportSize({ width, height: 900 });
+  const x = (q) => page.locator(q).evaluateAll((all) => all.map((el) => { const r = document.createRange(); r.selectNodeContents(el); const b = r.getBoundingClientRect(); return [b.x, b.y + scrollY, b.width].map((n) => Math.round(n * 10) / 10); }));
+  await page.goto('/'); await page.evaluate(() => document.fonts.ready); const tabs = await x('nav a'), still = await page.locator('.still').boundingBox();
+  await page.locator('summary.row').first().click(); expect(await x('nav a')).toEqual(tabs);
+  const buttons = await page.locator('.caption button').evaluateAll((all) => all.map((b) => b.offsetWidth)); await page.locator('#theme').click(); await page.locator('#motion').click();
+  expect(await page.locator('.caption button').evaluateAll((all) => all.map((b) => b.offsetWidth))).toEqual(buttons);
+  for (const url of ['/work/', '/writing/']) { await page.goto(url); await page.evaluate(() => document.fonts.ready); expect(await x('nav a'), url).toEqual(tabs); }
+  expect(await page.locator('html').evaluate((el) => getComputedStyle(el).scrollbarGutter)).toBe('stable');
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } }), bare = await context.newPage(); await bare.goto('http://127.0.0.1:4173/'); expect((await bare.locator('.still').boundingBox()).y).toBeCloseTo(still.y, 0); await context.close();
+});
+
+for (const url of MODELS) for (const width of [390, 1100, 1440]) test(`a clicked row on ${url} stays under the pointer at ${width}`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 }); await page.goto(url); const rows = page.locator('summary'), top = (row) => row.evaluate((el) => el.getBoundingClientRect().top);
+  for (const row of [rows.last(), page.locator('.folder').last()]) { // from the end of the page, where closing used to drag everything down
+    await page.evaluate(() => scrollTo(0, 1e6)); await row.evaluate((el) => { if (el.getBoundingClientRect().top < 20) scrollBy(0, el.getBoundingClientRect().top - 20); }); await page.waitForTimeout(80);
+    for (let i = 0; i < 2; i++) { const box = await row.boundingBox(), y = await top(row); await page.mouse.click(box.x + 40, box.y + 12); for (let t = 0; t < 4; t++) { await page.waitForTimeout(100); expect(Math.abs(await top(row) - y)).toBeLessThan(1); } }
+  }
+  await page.evaluate(() => scrollTo(0, 0)); await expect.poll(() => page.evaluate(() => document.body.style.minHeight)).toBe(''); // the spare length is given back
+});
+
+for (const url of PAGES) test(`a tap on ${url} leaves no box: no browser flash, no ring`, async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }), page = await context.newPage(); await page.goto('http://127.0.0.1:4173' + url);
+  await page.evaluate(() => addEventListener('click', (e) => e.target.closest('a') && e.preventDefault(), true));
+  for (const el of (await page.locator('a, button, summary').all()).reverse()) { if (!await el.isVisible()) continue; await el.tap(); expect(await el.evaluate((n) => { const c = getComputedStyle(n); return [c.webkitTapHighlightColor, c.outlineStyle]; })).toEqual(['rgba(0, 0, 0, 0)', 'none']); }
+  await context.close();
+});
+
+for (const width of [390, 1440]) test(`folder lines stay one level and never run beside open content at ${width}`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 900 }); await page.goto('/work/'); await page.evaluate(() => { document.querySelectorAll('.tree ul details').forEach((d) => { d.open = true; }); });
+  const lines = () => page.evaluate(() => [...document.querySelectorAll('.tree li')].map((li) => [li.parentElement.classList.contains('tree'), ...['::before', '::after'].map((p) => { const c = getComputedStyle(li, p); return c.content === 'none' || c.display === 'none' ? 0 : parseFloat(c.height); }), li.querySelector('summary').offsetHeight]));
+  for (const [folder, down, turn, row] of await lines()) { expect(down).toBe(0); if (folder) expect(turn).toBe(0); else { expect(turn).toBeGreaterThan(8); expect(turn).toBeLessThan(row); } }
+  await page.evaluate(() => { document.querySelectorAll('.tree ul details').forEach((d) => { d.open = false; }); }); await page.waitForTimeout(400);
+  for (const [, down, , row] of await lines()) expect(down).toBeLessThanOrEqual(row + 1);
+});
+
 test('a link from Home opens its project on Work', async ({ page }) => {
   await page.goto('/'); await page.getByRole('link', { name: 'Reflections' }).click(); await expect(page).toHaveURL(/\/work\/#reflections$/);
   await expect(page.locator('#reflections')).toHaveAttribute('open', ''); await expect(page.locator('#reflections')).toBeInViewport();

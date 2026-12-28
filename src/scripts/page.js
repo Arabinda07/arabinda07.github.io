@@ -2,13 +2,13 @@ import { scene } from './still.js';
 
 const $ = id => document.getElementById(id), root = document.documentElement;
 
-const clock = () => { const d = new Date(); $('clock').dateTime = d.toISOString(); $('clock').textContent = d.toLocaleTimeString('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' }) + ' IST'; };
-clock(); setInterval(clock, 10000);
-
-const labels = () => { $('theme').textContent = root.dataset.theme === 'dark' ? 'Switch to day' : 'Switch to night'; $('motion').textContent = scene.playing ? 'Pause' : 'Play'; document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); $('theme').hidden = false; $('motion').hidden = !scene.moves; };
-$('theme').onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('arabinda-theme', root.dataset.theme); } catch {} scene.theme(); labels(); };
-$('motion').onclick = () => { scene.toggle(); labels(); };
-labels();
+const theme = $('theme'), motion = $('motion');
+const labels = () => { motion?.classList.toggle('paused', !scene.playing); document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); };
+theme.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('arabinda-theme', root.dataset.theme); } catch {} scene.theme(); labels(); };
+if (motion) { motion.onclick = () => { scene.toggle(); labels(); }; motion.disabled = false; }
+labels(); theme.disabled = false;
+// Fetch the other theme's still once the page is done, so the model does not blink out on the first switch.
+addEventListener('load', () => { const art = document.querySelector('.still').dataset.art; new Image().src = `/art/${art}-${root.dataset.theme === 'dark' ? 'day' : 'night'}.png`; });
 
 // Photo fan: hover, tap or keyboard. Letters are decorative, the full name stays readable.
 const who = $('who'), title = who.querySelector('.name'), fan = who.querySelector('.fan'), name = title.textContent;
@@ -19,6 +19,14 @@ fan.addEventListener('pointerleave', e => e.pointerType === 'mouse' && open(fals
 fan.addEventListener('click', e => e.pointerType !== 'mouse' && open(!who.classList.contains('open')));
 fan.addEventListener('blur', () => open(false));
 
-// /work/#reflections opens that project.
-const reveal = () => { const d = location.hash && $(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { root.classList.add('jump'); document.querySelectorAll('.body').forEach(b => { b.parentElement.open = b.parentElement === d; }); d.scrollIntoView(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('jump'))); } };
+// Closing a row near the end makes the page shorter than where you have scrolled to, and the browser drags everything down under the finger.
+// So keep the page as long as it needs to be while you are there, and give the spare length back as you scroll up.
+const body = document.body, need = () => Math.ceil(scrollY + innerHeight); let kept = 0;
+const keep = px => { kept = px; body.style.minHeight = px ? px + 'px' : ''; };
+document.addEventListener('click', e => { if (e.target.closest('summary')) keep(need()); });
+addEventListener('scroll', () => { if (kept > need()) keep(need() > innerHeight + 1 ? need() : 0); }, { passive: true });
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; keep(0); } }); // not when a phone's address bar slides away
+
+// /work/#reflections opens that project. The others stay as they are, so nothing above it moves.
+const reveal = () => { const d = location.hash && $(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { root.classList.add('jump'); d.open = true; d.scrollIntoView(); requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('jump'))); } };
 reveal(); addEventListener('hashchange', reveal);

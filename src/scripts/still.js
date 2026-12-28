@@ -70,7 +70,6 @@ export const scene = (() => {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(box);
   document.addEventListener('visibilitychange', wake);
   return {
-    moves,
     theme() { box.classList.remove('live'); if (art) load().catch(() => {}); wake(); },
     toggle() { playing = !playing; wake(); },
     get playing() { return playing; },
