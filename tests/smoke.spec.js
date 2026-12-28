@@ -89,13 +89,36 @@ for (const [url, title, type] of [['/', 'Arabinda Saha | Data Analyst & BI Consu
   await expect(page).toHaveTitle(title);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', full);
   expect(await meta('robots')).toBe('index, follow'); expect(await meta('og:url')).toBe(full); expect(await meta('og:title')).toBe(title); expect(await meta('twitter:title')).toBe(title);
-  expect(await meta('og:image')).toBe('https://arabinda07.github.io/assets/og-image.jpg'); expect(await meta('twitter:image')).toBe('https://arabinda07.github.io/assets/twitter-image.jpg');
   expect(await meta('google-site-verification')).toBeTruthy();
   const description = await meta('description'); expect(description).toMatch(/Power BI/); expect(description.length).toBeGreaterThanOrEqual(140); expect(description.length).toBeLessThanOrEqual(170);
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph']; expect(graph.some((item) => item['@type'] === type)).toBe(true);
   if (type === 'ItemList') { expect(graph[0].itemListElement).toHaveLength(9); return; }
   const person = graph.find((item) => item['@type'] === 'Person'); expect(person.jobTitle).toContain('Data Consultant'); expect(person.image).toBe('https://arabinda07.github.io/assets/profile-1080.webp'); expect(fs.existsSync(path.join(rootDir, 'assets/profile-1080.webp'))).toBe(true);
   expect(graph.map((item) => item['@type'])).toEqual(['Person', 'WebSite', 'ProfilePage']);
+});
+
+for (const [url, scene, subject] of [
+  ['/', 'durgapur', 'Durgapur Barrage'],
+  ['/work/', 'launch', 'Stellar Space Quiz'],
+  ['/writing/', 'desk', 'notebook'],
+]) test(`sharing images match the page artwork on ${url}`, async ({ page, request }) => {
+  await page.goto(url);
+  const meta = key => page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content');
+  expect(await meta('robots')).toBe(url === '/writing/' ? 'noindex, follow' : 'index, follow');
+  expect(await meta('twitter:card')).toBe('summary_large_image');
+  expect(await meta('og:image:type')).toBe('image/png');
+  expect(await meta('og:image:width')).toBe('1200');
+  expect(await meta('og:image:height')).toBe('630');
+  for (const [key, suffix, height] of [['og', 'og', 630], ['twitter', 'x', 600]]) {
+    const file = `assets/${scene}-${suffix}.png`;
+    expect(await meta(`${key}:image`)).toBe(`https://arabinda07.github.io/${file}`);
+    expect(await meta(`${key}:image:alt`)).toContain(subject);
+    const response = await request.get('/' + file);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()['content-type']).toContain('image/png');
+    expect(readPngSize(path.join(rootDir, file))).toEqual({ width: 1200, height });
+    expect((await response.body()).length).toBeLessThan(140 * 1024);
+  }
 });
 
 for (const url of PAGES) for (const [width, height] of [[320, 740], [390, 844], [900, 1100], [1360, 700], [1440, 900], [1920, 1080]]) test(`${url} fits at ${width} x ${height}, with every folder open`, async ({ page }) => {
@@ -244,6 +267,8 @@ test('planned web assets and SEO files exist', async () => {
   }
 
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'site.webmanifest'), 'utf8'));
+  expect(manifest.theme_color).toBe('#fafbfb');
+  expect(manifest.background_color).toBe('#fafbfb');
   expect(manifest.icons.map((icon) => icon.src)).toEqual(
     expect.arrayContaining([
       'assets/android-chrome-192x192.png',

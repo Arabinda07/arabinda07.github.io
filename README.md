@@ -11,7 +11,8 @@ Use Node 24 and npm. From a fresh checkout run `npm ci`. If Chrome is unavailabl
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Serve Astro at http://127.0.0.1:5173 |
-| `npm run art` | Redraw both pixel art models into public/art |
+| `npm run art` | Redraw all three pixel art models into public/art |
+| `python scripts/generate_web_assets.py` | Rebuild the portraits, lamp icons and share images with Pillow and WOFF2 font support |
 | `npm run check` | Check Astro and TypeScript |
 | `npm run build` | Generate the static site in dist/ |
 | `npm run preview` | Serve the last build at http://127.0.0.1:4173 |
@@ -26,7 +27,8 @@ Stop any manual preview before running the tests.
 - `src/scripts/still.js` plays the models and `src/scripts/page.js` runs the clock, theme, Pause and photo fan.
 - `src/styles.css` is the only stylesheet.
 - The photos in the fan are stand-ins: replace the `photos` list in Page.astro. The résumé is `public/assets/resume.pdf`.
-- `public/` contains the files copied to the site root, including the résumé, optimized work photos, manifest and search files. Keep original artwork in `assets/`. Run `python scripts/generate_web_assets.py` with Pillow to regenerate the profile images, icons and social cards.
+- `public/` contains the files copied to the site root, including the résumé, optimized work photos, manifest and search files. Keep original artwork in `assets/`.
+- Each page's `art` selects its night scene and its `-og.png` and `-x.png` previews. Update `shareAlt` with the artwork. After changing the models or fonts, regenerate the web assets. The generator also exports the lamp as `assets/brand-source.svg` and refreshes the original Home preview URLs for older links.
 - Coordinate positioning and URL changes across the page head, src/data/structured.json, astro.config.mjs, public/llms.txt, public/profile.md, public/okf/, sitemap, robots, résumé and tests.
 
 ## Publishing and rollback
