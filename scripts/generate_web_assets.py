@@ -1,14 +1,13 @@
 from io import BytesIO
 from pathlib import Path
-import re
 import struct
 
 from PIL import Image, ImageFilter
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "assets"
-PHOTOS = ASSETS / "photos"
+ASSETS = ROOT / "public" / "assets"
+PHOTOS = ROOT / "assets" / "photos"
 
 PHOTO_FILES = {
     "square_spacious": "ChatGPT Image May 31, 2026, 12_53_20 PM (1).png",
@@ -84,7 +83,7 @@ def save_icon_set():
     for output_name, (source_key, size) in ICON_OUTPUTS.items():
         cover(load_rgb(source_key), (size, size)).save(ASSETS / output_name, optimize=True)
 
-    save_ico(ROOT / "favicon.ico", [
+    save_ico(ROOT / "public" / "favicon.ico", [
         (size, cover(load_rgb(source_key), (size, size)))
         for size, source_key in ICO_OUTPUTS.items()
     ])
@@ -155,11 +154,11 @@ def write_brand_source_note():
 {mapping_lines}
 </svg>
 """
-    (ASSETS / "brand-source.svg").write_text(note, encoding="utf-8")
+    (ROOT / "assets" / "brand-source.svg").write_text(note, encoding="utf-8")
 
 
 def save_profile_variants():
-    profile_path = ASSETS / "Profile picture.png"
+    profile_path = ROOT / "assets" / "Profile picture.png"
     if not profile_path.exists():
         raise FileNotFoundError(f"Missing profile asset: {profile_path}")
 
@@ -184,20 +183,6 @@ def save_social_cards():
     twitter.save(ASSETS / "twitter-image.jpg", "JPEG", quality=75, optimize=True, progressive=True)
 
 
-def minify_css():
-    src_path = ROOT / "styles.src.css"
-    dest_path = ROOT / "styles.css"
-    if not src_path.exists():
-        raise FileNotFoundError(f"Missing source stylesheet: {src_path}")
-
-    css = src_path.read_text(encoding="utf-8")
-    css = re.sub(r'/\*.*?\*/', '', css, flags=re.DOTALL)
-    css = re.sub(r'\s+', ' ', css)
-    css = re.sub(r'\s*([\{\}:;\,])\s*', r'\1', css)
-    css = re.sub(r';\}', '}', css)
-    dest_path.write_text(css.strip(), encoding="utf-8")
-
-
 def main():
     ASSETS.mkdir(exist_ok=True)
 
@@ -205,7 +190,6 @@ def main():
     save_profile_variants()
     save_social_cards()
     write_brand_source_note()
-    minify_css()
 
 
 if __name__ == "__main__":

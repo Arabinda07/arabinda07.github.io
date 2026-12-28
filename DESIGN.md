@@ -228,14 +228,14 @@ The system uses flat OKLCH tonal surface stepping (`canvas`, `surface`, `surface
 ### Web Assets
 
 - **Favicons and App Icons:** Use the clean AS monogram with one amber-brown border, warm surface fill, and generous padding. Avoid nested frames, corner nodes, tiny dots, and diagram details that collapse at small sizes.
-- **Social Cards:** Lead with "Portfolio of Arabinda Saha", then the Business Intelligence & Interface Architect role and concrete work nouns. Use one subtle dashboard/proof motif only.
+- **Social Cards:** Lead with "Portfolio of Arabinda Saha", then the Data Analyst & BI Consultant role and concrete work nouns. Use one subtle dashboard/proof motif only.
 - **Rule:** Social cards can carry positioning, but avoid metric clutter and old systems-consultant wording.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep the first screen immediately clear: Business Intelligence & Interface Architect, dashboards, analytics workflows, program work, tools, and selected web/product showcases.
+- **Do** keep the first screen immediately clear: Data Analyst & BI Consultant, dashboards, analytics workflows, program work, tools, and selected web/product showcases.
 - **Do** use the warm OKLCH palette from the current CSS tokens as the source of truth.
 - **Do** keep Competitive Edge and LKS dashboard work visually strong in the Work section.
 - **Do** preserve employer-work boundaries for LKS and avoid invented performance metrics.

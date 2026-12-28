@@ -2,8 +2,9 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const pageUrl = `file://${path.resolve(__dirname, '../index.html')}`;
-const rootDir = path.resolve(__dirname, '..');
+const pageUrl = '/';
+const sourceDir = path.resolve(__dirname, '..');
+const rootDir = path.join(sourceDir, 'dist');
 
 function parseOklch(value) {
   const match = value.match(/oklch\(\s*([0-9.]+)\s+([0-9.]+)\s+([0-9.]+)/);
@@ -106,6 +107,30 @@ function readWebpSize(filePath) {
 
   throw new Error(`Unsupported WebP chunk ${chunk} in ${filePath}`);
 }
+
+test('only the built site is served and local links resolve', async ({ page, request }) => {
+  await page.goto(pageUrl);
+  for (const url of ['/dist/', '/src/pages/index.astro', '/package.json']) {
+    expect((await request.get(url)).status(), url).toBe(404);
+  }
+  const links = await page.locator('a[href], link[href], img[src], img[srcset]').evaluateAll(nodes =>
+    nodes.flatMap(node => [
+      node.getAttribute('href') || node.getAttribute('src'),
+      ...(node.getAttribute('srcset') || '').split(',').map(item => item.trim().split(/\s+/)[0]),
+    ]).filter(Boolean)
+  );
+  for (const link of new Set(links)) {
+    if (link.startsWith('#')) {
+      await expect(page.locator(link)).toHaveCount(1);
+    } else if (!/^[a-z]+:/i.test(link)) {
+      expect((await request.get(link)).ok(), link).toBe(true);
+    }
+  }
+  const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
+  for (const [, url] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    expect((await request.get(new URL(url).pathname)).ok(), url).toBe(true);
+  }
+});
 
 test('invalid email shows validation error', async ({ page }) => {
   await page.goto(pageUrl);
@@ -828,7 +853,7 @@ test('head exposes canonical, social cards, manifest, and parseable structured d
 
 test('main stylesheet is discovered before structured data', async () => {
   const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-  const stylesheetIndex = html.indexOf('<link rel="stylesheet" href="styles.css" />');
+  const stylesheetIndex = html.indexOf('<link rel="stylesheet" href="styles.css"');
   const structuredDataIndex = html.indexOf('<script type="application/ld+json">');
 
   expect(stylesheetIndex).toBeGreaterThanOrEqual(0);
@@ -884,7 +909,9 @@ test('planned web assets and SEO files exist', async () => {
   ];
 
   for (const file of expectedFiles) {
-    const absolutePath = path.join(rootDir, file);
+    const original = file.startsWith('assets/photos/') || ['assets/brand-source.svg', 'assets/Profile picture.png'].includes(file);
+    const absolutePath = path.join(original ? sourceDir : rootDir, file);
+    if (original) expect(fs.existsSync(path.join(rootDir, file))).toBe(false);
     expect(fs.existsSync(absolutePath), `${file} should exist`).toBe(true);
     expect(fs.statSync(absolutePath).size, `${file} should not be empty`).toBeGreaterThan(0);
   }
@@ -921,10 +948,10 @@ test('planned web assets and SEO files exist', async () => {
   };
 
   for (const [file, [width, height]] of Object.entries(expectedDimensions)) {
-    expect(readPngSize(path.join(rootDir, file))).toEqual({ width, height });
+    expect(readPngSize(path.join(file.startsWith('assets/photos/') || file === 'assets/Profile picture.png' ? sourceDir : rootDir, file))).toEqual({ width, height });
   }
 
-  expect(readPngColorType(path.join(rootDir, 'assets/Profile picture.png'))).toBe(6);
+  expect(readPngColorType(path.join(sourceDir, 'assets/Profile picture.png'))).toBe(6);
   expect(readWebpSize(path.join(rootDir, 'assets/profile-540.webp'))).toEqual({ width: 540, height: 540 });
   expect(readWebpSize(path.join(rootDir, 'assets/profile-1080.webp'))).toEqual({ width: 1080, height: 1080 });
   expect(readJpegSize(path.join(rootDir, 'assets/og-image.jpg'))).toEqual({ width: 1200, height: 630 });
@@ -950,14 +977,14 @@ test('rendered images load successfully', async ({ page }) => {
 
 test('web assets retire the old AS monogram language', async () => {
   const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
-  const brandSource = fs.readFileSync(path.join(rootDir, 'assets', 'brand-source.svg'), 'utf8');
+  const brandSource = fs.readFileSync(path.join(sourceDir, 'assets', 'brand-source.svg'), 'utf8');
 
   expect(html).not.toMatch(/AS monogram|BI & Data Analyst|decision-lattice/i);
   expect(brandSource).not.toMatch(/>AS<|AS monogram|BI & Data Analyst|decision-lattice/i);
 });
 
 test('published work assets only include optimized webp images', async () => {
-  const workRoot = path.join(rootDir, 'assets', 'work photos');
+  const workRoot = path.join(rootDir, 'assets', 'work-photos');
   const files = [];
 
   function collectFiles(directory) {
@@ -995,7 +1022,7 @@ test('AI-readable and sitemap files match current SEO positioning', async () => 
     'robots.txt',
   ];
   for (const file of publicContentFiles) {
-    const fileText = fs.readFileSync(path.join(rootDir, file), 'utf8');
+    const fileText = fs.readFileSync(path.join(['PRODUCT.md', 'DESIGN.md', 'README.md'].includes(file) ? sourceDir : rootDir, file), 'utf8');
     expect(fileText, `${file} should not use the stale sitemap title`).not.toContain('Data Systems Consultant');
   }
 
@@ -1067,7 +1094,7 @@ test('warm accent system has no retired blue or legacy alias CSS tokens', async 
 });
 
 test('design system document exists with required sections', async () => {
-  const designPath = path.join(rootDir, 'DESIGN.md');
+  const designPath = path.join(sourceDir, 'DESIGN.md');
   expect(fs.existsSync(designPath), 'DESIGN.md should exist').toBe(true);
 
   const designDoc = fs.readFileSync(designPath, 'utf8');
@@ -1094,7 +1121,7 @@ test('design system document exists with required sections', async () => {
 });
 
 test('product context document exists for design work', async () => {
-  const productPath = path.join(rootDir, 'PRODUCT.md');
+  const productPath = path.join(sourceDir, 'PRODUCT.md');
   expect(fs.existsSync(productPath), 'PRODUCT.md should exist').toBe(true);
 
   const productDoc = fs.readFileSync(productPath, 'utf8');

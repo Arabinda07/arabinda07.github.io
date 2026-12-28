@@ -12,7 +12,7 @@ const rootDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const { transform } = require('lightningcss');
 
 const src = path.join(rootDir, 'styles.src.css');
-const out = path.join(rootDir, 'styles.css');
+const out = path.join(rootDir, 'public', 'styles.css');
 
 const result = transform({
   filename: src,

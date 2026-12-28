@@ -79,7 +79,7 @@ function extractThemeBlock(css, selectorPattern) {
 }
 
 const cssSrc = fs.readFileSync(path.join(rootDir, 'styles.src.css'), 'utf8');
-const html = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(rootDir, 'dist/index.html'), 'utf8');
 
 const lightTokens = extractThemeBlock(cssSrc, ':root,\\s*html\\[data-theme="light"\\]');
 const darkTokens = extractThemeBlock(cssSrc, 'html\\[data-theme="dark"\\]');

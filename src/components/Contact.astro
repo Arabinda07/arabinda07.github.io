@@ -1,0 +1,70 @@
+<section class="section contact-section fade-up" id="contact">
+  <h2 class="section-heading">Contact</h2>
+  <div class="contact-form-panel">
+    <div class="contact-form-head">
+      <h3 class="contact-form-title">Get in touch</h3>
+      <p class="contact-form-intro">A line or two about what you're working on is plenty.</p>
+    </div>
+    <!-- EmailJS contact form -->
+    <form id="contact-form" class="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="from_name" class="form-label">Name <span class="form-req" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="from_name"
+            name="from_name"
+            class="form-input"
+            placeholder="Your name"
+            required
+            autocomplete="name"
+            enterkeyhint="next"
+            aria-invalid="false"
+            data-error="from_name-error"
+          />
+          <span id="from_name-error" class="form-error">Please enter your name.</span>
+        </div>
+        <div class="form-group">
+          <label for="reply_to" class="form-label">Email <span class="form-req" aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="reply_to"
+            name="reply_to"
+            class="form-input"
+            placeholder="your@email.com"
+            required
+            autocomplete="email"
+            enterkeyhint="next"
+            pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+            aria-invalid="false"
+            data-error="reply_to-error"
+          />
+          <span id="reply_to-error" class="form-error">Please enter a valid email address.</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message" class="form-label">What would you like to discuss? <span class="form-req" aria-hidden="true">*</span></label>
+        <textarea
+          id="message"
+          name="message"
+          class="form-input form-textarea"
+          placeholder="Whatever's on your mind."
+          rows="4"
+          required
+          aria-invalid="false"
+          data-error="message-error"
+        ></textarea>
+        <span id="message-error" class="form-error">Please add a short message.</span>
+      </div>
+      <div class="form-footer">
+        <button type="submit" class="btn-primary form-submit" id="form-submit">
+          <span class="submit-label">Send message</span>
+          <span class="submit-sending" style="display:none">Sending…</span>
+        </button>
+        <p class="form-req-note"><span class="form-req" aria-hidden="true">*</span> All fields required.</p>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+
+</section>

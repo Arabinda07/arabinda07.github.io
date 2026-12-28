@@ -6,6 +6,10 @@ description: Portfolio for business intelligence consulting, dashboard systems, 
 
 # Product Context: Arabinda Saha Portfolio
 
+## Redesign status
+
+Arabinda will supply visual references before Phase 3. Preserve the existing layout, content, typography, colors and interactions until then. The earlier audit’s proposed visual direction and feature ideas are suggestions only.
+
 ## Users
 
 This site is for recruiters, hiring managers, founders, GCC teams, institutional teams, and collaborators who need to understand Arabinda Saha's business intelligence consulting, dashboard, education program, and web/product work quickly.
@@ -14,13 +18,13 @@ They are usually scanning for proof of judgment: what kind of work he does, what
 
 ## Product Purpose
 
-The portfolio should position Arabinda as a Business Intelligence and Interface Architect who turns scattered program, business, assessment, and operational data into dashboards, analytics workflows, trackers, and focused web products.
+The portfolio should position Arabinda as a Data Analyst and BI Consultant who turns scattered program, business, assessment, and operational data into dashboards, analytics workflows, trackers, and focused web products.
 
 The site should make the work legible without exposing confidential employer details or overstating prototype status. It may include market-relevant tools beyond public case studies, as long as the site does not claim those tools were used in employer work without evidence.
 
 ## Machine-Readable SEO Policy
 
-The machine-readable layer includes `llms.txt`, `profile.md`, JSON-LD in `index.html`, and `sitemap.xml`. These files should repeat the same content contract: verified business intelligence, dashboard, education analytics, and program operations work is the primary proof layer.
+The machine-readable layer includes `llms.txt`, `profile.md`, JSON-LD from `src/data/structured.json`, and `sitemap.xml`. These files should repeat the same content contract: verified business intelligence, dashboard, education analytics, and program operations work is the primary proof layer.
 
 Selected web/product showcases may appear in machine-readable files when they are clearly separated from verified proof and marked by status. Reflections and Parichay, along with Shubho Biye and Study App, may be described as live web products, but not as employer work or proof of business intelligence outcomes.
 
@@ -48,7 +52,7 @@ Light and dark themes should both preserve readability, calm, and contrast. Mobi
 
 Avoid generic analyst-course portfolios, inflated agency language, fake metrics, fake screenshots, stock team imagery, neon tech gradients, glassy SaaS surfaces, needy call-to-action language, and decorative dashboard motifs that do not clarify the work.
 
-Do not present prototype work as deployed or shift the site into a pure product management, teaching, or service-sales website. Keep business intelligence consulting and interface architecture primary, and avoid implying unverified employer metrics or confidential internal details.
+Do not present prototype work as deployed or shift the site into a pure product management, teaching, or service-sales website. Keep data analysis and business intelligence consulting primary, and avoid implying unverified employer metrics or confidential internal details.
 
 ## Accessibility Expectations
 
