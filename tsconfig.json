@@ -3,9 +3,5 @@
   "include": [
     ".astro/types.d.ts",
     "src/**/*"
-  ],
-  "compilerOptions": {
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
-  }
+  ]
 }

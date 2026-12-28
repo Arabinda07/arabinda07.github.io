@@ -3,4 +3,3 @@ test-results/
 playwright-report/
 dist/
 .astro/
-public/styles.css

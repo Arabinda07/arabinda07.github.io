@@ -6,10 +6,6 @@ description: Portfolio for business intelligence consulting, dashboard systems, 
 
 # Product Context: Arabinda Saha Portfolio
 
-## Redesign status
-
-Arabinda will supply visual references before Phase 3. Preserve the existing layout, content, typography, colors and interactions until then. The earlier audit’s proposed visual direction and feature ideas are suggestions only.
-
 ## Users
 
 This site is for recruiters, hiring managers, founders, GCC teams, institutional teams, and collaborators who need to understand Arabinda Saha's business intelligence consulting, dashboard, education program, and web/product work quickly.
@@ -38,7 +34,7 @@ The voice should feel like a calm room where messy work becomes easier to see. I
 
 ## Aesthetic Direction
 
-The visual direction is a warm decision studio: soft institutional neutrals, amber-brown field accents, muted green support color, precise labels, quiet borders, restrained motion, and proof-led visual structure.
+Two quiet text pages, each with one polished pixel art model. DESIGN.md has the details.
 
 The portfolio is a brand surface, not an app dashboard. Its job is to communicate judgment and credibility through rhythm, type, artifacts, and structure.
 

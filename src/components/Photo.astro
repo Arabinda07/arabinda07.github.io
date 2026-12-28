@@ -1,0 +1,10 @@
+---
+interface Props { src: string; alt: string; width: number; height: number; whole?: boolean }
+const { src, alt, width, height, whole } = Astro.props, base = `/assets/work-photos/optimized/${src}`;
+---
+<img
+  src={`${base}-768w.webp`}
+  srcset={`${base}-480w.webp 480w, ${base}-768w.webp 768w`}
+  sizes={`(max-width: 720px) calc(100vw - 6rem), ${whole ? 540 : 270}px`}
+  {alt} {width} {height} loading="lazy" decoding="async"
+/>

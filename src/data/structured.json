@@ -7,7 +7,7 @@
     "name": "Arabinda Saha",
     "url": "https://arabinda07.github.io/",
     "mainEntityOfPage": "https://arabinda07.github.io/",
-    "image": "https://arabinda07.github.io/assets/Profile%20picture.png",
+    "image": "https://arabinda07.github.io/assets/profile-1080.webp",
     "jobTitle": ["Data Analyst", "Business Intelligence Analyst", "Data Consultant"],
     "description": "Arabinda Saha is a Data Analyst and Business Intelligence professional in India, currently a Data Consultant at Lakshmikumaran & Sridharan. He builds Power BI dashboards and analytics workflows using SQL, Python, Pandas and DAX, with a background in education-sector analytics at scale and independent web products.",
     "address": {
@@ -119,19 +119,19 @@
     "@id": "https://arabinda07.github.io/#website",
     "url": "https://arabinda07.github.io/",
     "name": "Arabinda Saha",
-    "description": "Portfolio of Arabinda Saha — Data Analyst and BI Consultant in India. Power BI dashboards, SQL/Python analytics, education analytics, and independent web products.",
+    "description": "Portfolio of Arabinda Saha, Data Analyst and BI Consultant in India. Power BI dashboards, SQL/Python analytics, education analytics, and independent web products.",
     "publisher": {
       "@id": "https://arabinda07.github.io/#person"
     },
     "inLanguage": "en",
-    "dateModified": "2026-12-02T11:00:00+05:30"
+    "dateModified": "2026-12-28T21:00:00+05:30"
   },
   {
     "@type": "ProfilePage",
     "@id": "https://arabinda07.github.io/#profile",
     "url": "https://arabinda07.github.io/",
     "name": "Arabinda Saha - Data Analyst, BI & Dashboards",
-    "description": "Profile page for Arabinda Saha — Data Analyst and BI Consultant in India (Data Consultant at Lakshmikumaran & Sridharan). Power BI dashboards, SQL/Python analytics, education analytics, and independent web products.",
+    "description": "Profile page for Arabinda Saha, Data Analyst and BI Consultant in India (Data Consultant at Lakshmikumaran & Sridharan). Power BI dashboards, SQL/Python analytics, education analytics, and independent web products.",
     "mainEntity": {
       "@id": "https://arabinda07.github.io/#person"
     },
@@ -139,11 +139,11 @@
       "@id": "https://arabinda07.github.io/#website"
     },
     "inLanguage": "en",
-    "dateModified": "2026-12-02T11:00:00+05:30"
+    "dateModified": "2026-12-28T21:00:00+05:30"
   },
   {
     "@type": "ItemList",
-    "@id": "https://arabinda07.github.io/#selected-work",
+    "@id": "https://arabinda07.github.io/work/#selected-work",
     "name": "Selected work examples",
     "itemListElement": [
       {

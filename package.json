@@ -4,24 +4,17 @@
   "version": "1.0.0",
   "description": "Arabinda Saha | Data Analyst & BI Consultant",
   "scripts": {
-    "dev": "npm run build:css && astro dev --host 127.0.0.1 --port 5173",
+    "dev": "astro dev --host 127.0.0.1 --port 5173",
     "preview": "astro preview --host 127.0.0.1 --port 4173",
-    "build:css": "node scripts/build-css.mjs",
-    "ds:audit": "node scripts/audit-ds.mjs",
     "test:smoke": "npm run build && playwright test",
-    "build": "npm run build:css && astro build",
-    "check": "astro check"
+    "build": "astro build",
+    "check": "astro check",
+    "art": "node scripts/art/durgapur.mjs && node scripts/art/launch.mjs && node scripts/art/desk.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/react": "^7.1.11",
     "@playwright/test": "^1.53.0",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "astro": "^7.5.3",
-    "lightningcss": "^1.33.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
     "typescript": "^6.0.3"
   }
 }

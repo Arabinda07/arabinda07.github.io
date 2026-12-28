@@ -14,6 +14,7 @@ const launchOptions = chromePath
 
 module.exports = defineConfig({
   testDir: './tests',
+  fullyParallel: true,
   webServer: {
     command: 'npm run preview',
     url: 'http://127.0.0.1:4173',

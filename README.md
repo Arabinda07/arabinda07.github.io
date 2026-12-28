@@ -2,7 +2,7 @@
 
 [Live site](https://arabinda07.github.io/) · Data Analyst & BI Consultant, India.
 
-This is the Phase 1 and 2 migration of the existing homepage. **Wait for Arabinda’s references before starting the Phase 3 redesign.** Keep the current About, Experience, Work and Contact sections in their existing order until then.
+Three pages, Home, Work and Writing (empty for now), built with Astro. The design is described in DESIGN.md and the content rules in PRODUCT.md.
 
 ## Development
 
@@ -10,21 +10,22 @@ Use Node 24 and npm. From a fresh checkout run `npm ci`. If Chrome is unavailabl
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Compile CSS and serve Astro at http://127.0.0.1:5173 |
-| `npm run build:css` | Regenerate public/styles.css after editing styles.src.css |
+| `npm run dev` | Serve Astro at http://127.0.0.1:5173 |
+| `npm run art` | Redraw both pixel art models into public/art |
 | `npm run check` | Check Astro and TypeScript |
 | `npm run build` | Generate the static site in dist/ |
 | `npm run preview` | Serve the last build at http://127.0.0.1:4173 |
-| `npm run ds:audit` | Check design tokens and theme metadata after building |
 | `npm run test:smoke` | Build and run Playwright against a fresh preview on port 4173 |
 
 Stop any manual preview before running the tests.
 
 ## Editing
 
-- `src/pages/index.astro` owns the head, shared navigation and page structure. The section templates live in `src/components/`. ResumeLink.tsx renders with React at build time. It ships no client-side React runtime.
-- `src/interactions.js` supplies the existing theme, navigation, tabs, gallery, validation and EmailJS behavior. Retain the direct email fallback.
-- `styles.src.css` is the stylesheet source. Keep the design guidance in DESIGN.md and content rules in PRODUCT.md aligned with public changes.
+- `src/layouts/Page.astro` holds the head, name, photo fan, navigation, contact links and model. `src/pages/` holds the text of each page.
+- `src/components/Photo.astro` picks the right size of a work photo.
+- `src/scripts/still.js` plays the models and `src/scripts/page.js` runs the clock, theme, Pause and photo fan.
+- `src/styles.css` is the only stylesheet.
+- The photos in the fan are stand-ins: replace the `photos` list in Page.astro. The résumé is `public/assets/resume.pdf`.
 - `public/` contains the files copied to the site root, including the résumé, optimized work photos, manifest and search files. Keep original artwork in `assets/`. Run `python scripts/generate_web_assets.py` with Pillow to regenerate the profile images, icons and social cards.
 - Coordinate positioning and URL changes across the page head, src/data/structured.json, astro.config.mjs, public/llms.txt, public/profile.md, public/okf/, sitemap, robots, résumé and tests.
 

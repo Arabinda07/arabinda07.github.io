@@ -1,0 +1,73 @@
+---
+import Page from '../layouts/Page.astro';
+import Photo from '../components/Photo.astro';
+import structured from '../data/structured.json';
+
+const graph = structured['@graph'].filter((item) => item['@type'] === 'ItemList');
+---
+<Page
+  path="/work/"
+  title="Work | Arabinda Saha, Data Analyst & BI Consultant"
+  description="Selected work by Arabinda Saha: Power BI dashboards for a national law firm, assessment analytics across partner schools, a 600-school space quiz and small web apps."
+  graph={graph}
+  art="launch"
+  artHeight={330}
+  artLabel="Pixel art of an imagined launch day at the Stellar Space Quiz: a saffron rocket steams on its pad by the sea while nine students point and cheer beside a screen showing a ringed planet."
+  caption=", launch day at the Stellar Space Quiz"
+>
+    <h1 class="sr">Work</h1>
+    <p>Most of my work starts the same way: the information exists, but it is scattered, late or hard to read. These are the dashboards, school programs and apps where I set out to fix that.</p>
+    <ul class="tree" style="margin-top:1.5rem">
+      <li><details open>
+        <summary class="folder">Dashboards and analysis</summary>
+        <ul>
+          <li><details id="dashboards">
+            <summary class="row"><b>Performance dashboards</b><span class="role">National law firm</span><span class="end">Power BI, SQL, Python</span></summary>
+            <div class="body"><p>At Lakshmikumaran &amp; Sridharan, quarterly reports on billing, cases and attorney allocations used to be reconciled by hand in spreadsheets. I automated them.</p><p>Practice leaders can now check matter aging and team workload themselves, without waiting for an export. Annual reviews look beyond revenue to what partners, associates and practice groups contribute.</p><p class="facts">PostgreSQL, Python and Pandas feed Power BI models for realization, utilization and tenure-adjusted performance. Described at a functional level only. Internal data stays private.</p></div>
+          </details></li>
+          <li><details id="competitive-edge" open>
+            <summary class="row"><b>Competitive Edge</b><span class="role">Diagnostic assessments</span><span class="end">~1,000 students</span></summary>
+            <div class="body"><p>A diagnostic framework that compares students by class, topic and cognitive level. It ran across about 10 partner schools, so teachers could see where learning was breaking down and why.</p><div class="shots"><Photo src="competitive-edge/01-competitive-edge-dbsk-june" alt="Students at yellow desks writing the Competitive Edge assessment" width={768} height={432} /><Photo src="competitive-edge/03-grade-6a" alt="Another class writing the assessment, each student on their own paper" width={768} height={576} /></div><p class="facts">Bloom's taxonomy, LOTS and HOTS. Presented as a case study at CBSE Sahodaya 2024.</p></div>
+          </details></li>
+        </ul>
+      </details></li>
+      <li><details open>
+        <summary class="folder">School programs</summary>
+        <ul>
+          <li><details id="career-assessment">
+            <summary class="row"><b>Career Assessment Tool</b><span class="role">KV Kharagpur pilot</span><span class="end">500+ students</span></summary>
+            <div class="body"><p>A career assessment that helps schools have an honest conversation about what each student might be suited for. The pilot showed the school patterns in student interest it had never seen before.</p><div class="shots"><Photo src="career-assessment/01-img-20250917-wa0023" alt="Rows of students in uniform filling in the career assessment while a teacher stands by" width={768} height={576} /><Photo src="career-assessment/02-img-20250917-wa0025" alt="A second classroom of students working on the career assessment" width={768} height={576} /></div><p class="facts">Classes 9 to 12.</p></div>
+          </details></li>
+          <li><details id="stellar-space-quiz">
+            <summary class="row"><b>Stellar Space Quiz</b><span class="role">National Space Day</span><span class="end">600+ schools</span></summary>
+            <div class="body"><p>Took a National Space Day quiz from first idea to finals at Gyan Manch and the IIT Kharagpur Research Park: school outreach, registration tracking and event delivery.</p><div class="shots"><Photo src="stellar-space-quiz/01-img-5139" alt="Stage at the Stellar Space Quiz finals, with a question on the large screen and teams on both sides" width={768} height={512} /><Photo src="stellar-space-quiz/02-p1000676" alt="Student teams seated behind their school banners at the grand finale" width={768} height={576} /></div><p class="facts">6 states, with ISRO as merchandise partner.</p></div>
+          </details></li>
+          <li><details id="school-programs">
+            <summary class="row"><b>School programs</b><span class="role">STEM and LMS</span><span class="end">1,500+ students</span></summary>
+            <div class="body"><p>Ran PM SHRI, STEM and LMS workflows across partner schools, with clear tracking so each school could follow its own progress.</p><div class="shots"><Photo src="school-programs-stem/01-img20251121094430" alt="A speaker addressing a hall of students seated on the floor" width={768} height={344} /><Photo src="school-programs-stem/04-worksheet-distribution-and-quiz-class-for-class-10-a-1" alt="Students filling in worksheets around a table in a STEM lab" width={768} height={576} /></div><p class="facts">5+ partner schools and 60+ teachers.</p></div>
+          </details></li>
+        </ul>
+      </details></li>
+      <li><details open>
+        <summary class="folder">Apps</summary>
+        <ul>
+          <li><details id="shubho-biye">
+            <summary class="row"><b>Shubho Biye</b><span class="role">Bengali wedding planner</span><span class="end">Web</span></summary>
+            <div class="body"><p>One shared workspace for families: ritual timelines, checklists, vendor budgets with GST tracking, QR guest passes, RSVP links and a shagun ledger.</p><div class="shots whole"><Photo src="shubho-biye/01-shubho-biye-cover" alt="Illustration of a traditional Bengali wedding ceremony around the sacred fire" width={768} height={432} whole /></div><p class="links"><a href="https://dulhan-dream-desk.vercel.app/">Open Shubho Biye</a></p></div>
+          </details></li>
+          <li><details id="reflections">
+            <summary class="row"><b>Reflections</b><span class="role">Private journal</span><span class="end">Web, Android</span></summary>
+            <div class="body"><p>A writing journal with client-side encryption, offline-first sync and on-device search, so notes are locked before they leave your device.</p><div class="shots whole"><Photo src="reflections/01-reflections-cover" alt="Reflections cover with the tagline Make room to think beside the mobile app" width={768} height={432} whole /></div><p class="links"><a href="https://www.reflections-sanctuary.space/">Open the web app</a><a href="https://play.google.com/store/apps/details?id=com.arabinda.reflections">Google Play</a></p></div>
+          </details></li>
+          <li><details id="study-app">
+            <summary class="row"><b>Study App</b><span class="role">Online Maths and Science tuition</span><span class="end">Web</span></summary>
+            <div class="body"><p>Weekly class plans, structured notes, doubts tracking and 30-mark ICSE assessments with misconception diagnostics, for students and parents.</p><div class="shots whole"><Photo src="study-app/01-study-app-cover" alt="Study App cover reading Clear concepts, calm mastery" width={768} height={403} whole /></div><p class="links"><a href="https://stem-classes.vercel.app/">Open Study App</a></p></div>
+          </details></li>
+          <li><details id="parichay">
+            <summary class="row"><b>Parichay</b><span class="role">Personal intro page</span><span class="end">Web</span></summary>
+            <div class="body"><p>Lets you choose what someone sees about you before a meeting or collaboration.</p><p class="links"><a href="https://parichay-your-story.vercel.app/">Open Parichay</a></p></div>
+          </details></li>
+        </ul>
+      </details></li>
+    </ul>
+</Page>
