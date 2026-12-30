@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const MODELS = ['/', '/work/'], PAGES = [...MODELS, '/writing/'];
+const MODELS = ['/', '/work/'], PAGES = [...MODELS, '/writing/', '/shelf/'];
 const sourceDir = path.resolve(__dirname, '..');
 const rootDir = path.join(sourceDir, 'dist');
 
@@ -101,6 +101,7 @@ for (const [url, scene, subject] of [
   ['/', 'durgapur', 'Durgapur Barrage'],
   ['/work/', 'launch', 'Stellar Space Quiz'],
   ['/writing/', 'desk', 'notebook'],
+  ['/shelf/', 'shelf', 'bookcase'],
 ]) test(`sharing images match the page artwork on ${url}`, async ({ page, request }) => {
   await page.goto(url);
   const meta = key => page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content');
@@ -121,14 +122,65 @@ for (const [url, scene, subject] of [
   }
 });
 
-for (const url of PAGES) for (const [width, height] of [[320, 740], [390, 844], [900, 1100], [1360, 700], [1440, 900], [1920, 1080]]) test(`${url} fits at ${width} x ${height}, with every folder open`, async ({ page }) => {
+for (const url of PAGES) for (const [width, height] of [[320, 740], [390, 844], [900, 1100], [1279, 800], [1280, 560], [1360, 559], [1360, 700], [1440, 900], [1920, 1080]]) test(`${url} fits at ${width} x ${height}, with every folder open`, async ({ page }) => {
   await page.setViewportSize({ width, height }); await page.goto(url);
   const r = await page.evaluate(async () => {
     document.querySelectorAll('details').forEach((d) => { d.open = true; }); await new Promise((ok) => setTimeout(ok, 400));
     const box = (q) => document.querySelector(q).getBoundingClientRect(), footer = document.querySelector('footer'), fixed = getComputedStyle(footer).position === 'fixed', art = box('.still');
     return { side: document.documentElement.scrollWidth - document.documentElement.clientWidth, fixed, gap: art.left - box('main').right, top: art.top, bottom: innerHeight - footer.getBoundingClientRect().bottom };
   });
-  expect(r.side).toBeLessThanOrEqual(0); expect(r.fixed).toBe(width >= 1360); if (r.fixed) { expect(r.gap).toBeGreaterThan(8); expect(r.top).toBeGreaterThanOrEqual(0); expect(r.bottom).toBeGreaterThanOrEqual(0); }
+  expect(r.side).toBeLessThanOrEqual(0); expect(r.fixed).toBe(width >= 1280 && height >= 560); if (r.fixed) { expect(r.gap).toBeGreaterThanOrEqual(32); expect(r.top).toBeGreaterThanOrEqual(0); expect(r.bottom).toBeGreaterThanOrEqual(24); }
+});
+
+test('the visible floors and controls stay aligned across tabs', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const tracks = [['clock', 92, 0], ['theme', 100, 108], ['motion', 48, 224]];
+  let start;
+  for (const url of PAGES) {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const art = await page.locator('.still').boundingBox();
+    const floor = art.y + art.height - (url === '/shelf/' ? 2 : 0);
+    expect.soft(floor, url).toBe(url === '/writing/' ? 679 : 695);
+    start ??= (await page.locator('#clock').boundingBox()).x;
+    for (const [id, width, offset] of tracks) {
+      if (id === 'motion' && !MODELS.includes(url)) continue;
+      const box = await page.locator('#' + id).boundingBox();
+      expect.soft(box.x, id).toBe(start + offset);
+      expect.soft(box.width, id).toBe(width);
+      expect.soft(box.y + box.height / 2, id).toBe(777);
+    }
+    if (url === '/shelf/') {
+      await page.getByRole('searchbox').fill('strangelove');
+      await page.locator('#catalog button:visible').first().click();
+      expect(await page.locator('#now b').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+  }
+});
+
+test('high-density phone shows the whole model without clipping', async ({ browser }) => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 740 }, deviceScaleFactor: 2 });
+  for (const url of PAGES) {
+    await page.goto(url);
+    const model = await page.locator('.still').boundingBox();
+    expect.soft(model.x, url).toBeGreaterThanOrEqual(0);
+    expect.soft(model.x + model.width, url).toBeLessThanOrEqual(320);
+  }
+  await page.close();
+});
+
+test('a stacked launch cannot paint over the projects or contact links', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 800 });
+  await page.clock.install();
+  await page.goto('/work/');
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.waitForSelector('.still.live');
+  const strip = await page.locator('main').boundingBox();
+  const clip = { x: strip.x, y: 0, width: strip.width, height: Math.floor(strip.y + strip.height + 16) };
+  const before = await page.screenshot({ clip });
+  await page.clock.runFor(50500);
+  expect((await page.screenshot({ clip })).equals(before)).toBe(true);
 });
 
 const canvas = (page) => page.evaluate(() => { const c = document.querySelector('.still canvas'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (const v of d) h = Math.imul(h, 31) + v | 0; return h; });
@@ -167,6 +219,67 @@ test('Writing is an honest empty page: a still, no Pause, hidden from search', a
   const art = () => page.locator('.still canvas').evaluate((c) => getComputedStyle(c).backgroundImage); expect(await art()).toContain('desk-day.png'); await page.getByRole('button', { name: 'Switch to night' }).click(); expect(await art()).toContain('desk-night.png'); expect(errors).toEqual([]);
 });
 
+test('Shelf search marks focus on the underline without moving the results', async ({ page }) => {
+  await page.goto('/shelf/');
+  const field = page.getByRole('searchbox'), line = page.locator('search');
+  await expect(field).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const top = async () => (await page.locator('#catalog').boundingBox()).y;
+  const y = await top();
+  for (const colorScheme of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme });
+    const idle = await line.evaluate(el => getComputedStyle(el).borderBottomColor);
+    await field.click();
+    await field.press('Shift+Tab');
+    await page.keyboard.press('Tab');
+    await expect(field).toBeFocused();
+    await expect(field).toHaveCSS('outline-style', 'none');
+    await expect(line).not.toHaveCSS('border-bottom-color', idle);
+    await expect(line).toHaveCSS('border-bottom-width', '2px');
+    expect(await top()).toBe(y);
+    await field.blur();
+    await expect(line).toHaveCSS('border-bottom-color', idle);
+  }
+});
+
+test('Shelf links the selections, searchable index and room', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Shelf' }).click();
+  await expect(page.locator('nav [aria-current]')).toHaveText('Shelf');
+  const search = page.getByRole('searchbox'), current = page.locator('#now');
+  const first = await canvas(page);
+  await page.getByRole('button', { name: 'Exhalation', exact: true }).press('Enter');
+  await expect(current).toContainText('Ted Chiang');
+  expect(await canvas(page)).not.toEqual(first);
+  expect(await page.locator('.still canvas').evaluate(c => c.getAnimations().length)).toBe(0);
+  await search.fill('chiang');
+  await expect(page.locator('#catalog button:visible')).toHaveCount(1);
+  await expect(page.locator('#catalog button:visible')).toHaveAttribute('aria-pressed', 'true');
+  await search.fill('garcia');
+  await expect(page.locator('#catalog button:visible')).toContainText('García Márquez');
+  await search.fill('no such title');
+  await expect(page.locator('output')).toHaveText('No matches');
+  await search.fill('blade runner');
+  await expect(page.locator('#catalog button:visible')).toHaveCount(2);
+  await page.getByText('Blade Runner 2049', { exact: true }).click();
+  await expect(current).toContainText('Film · 2017');
+  await search.clear();
+  await expect(page.locator('#catalog details[open]')).toHaveCount(0);
+  await expect(page.locator('#catalog')).not.toContainText(/filelist|[A-Z]:\\|\.mkv|\.pdf|\.epub/i);
+});
+
+test('Shelf is browsable without scripts', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto('/shelf/');
+  await expect(page.locator('.description')).toContainText('A reading corner in Durgapur');
+  await expect(page.locator('.description')).toHaveCSS('height', '48px');
+  await expect(page.getByRole('searchbox')).toHaveCount(0);
+  await page.locator('summary').filter({ hasText: 'TV series' }).click();
+  await expect(page.getByText('When Life Gives You Tangerines')).toBeVisible();
+  await page.close();
+});
+
 for (const url of PAGES) test(`contact icons on ${url} have names and full-size targets`, async ({ page }) => {
   await page.goto(url); const icons = page.locator('#contact a'); await expect(icons).toHaveCount(4);
   for (const [i, name] of ['Email', 'LinkedIn', 'GitHub', 'Résumé'].entries()) { await expect(icons.nth(i)).toHaveAccessibleName(name); const b = await icons.nth(i).boundingBox(); expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(44); }
@@ -179,7 +292,7 @@ for (const width of [390, 1440]) test(`nothing jumps between tabs, before the sc
   await page.locator('summary.row').first().click(); expect(await x('nav a')).toEqual(tabs);
   const buttons = await page.locator('.caption button').evaluateAll((all) => all.map((b) => b.offsetWidth)); await page.locator('#theme').click(); await page.locator('#motion').click();
   expect(await page.locator('.caption button').evaluateAll((all) => all.map((b) => b.offsetWidth))).toEqual(buttons);
-  for (const url of ['/work/', '/writing/']) { await page.goto(url); await page.evaluate(() => document.fonts.ready); expect(await x('nav a'), url).toEqual(tabs); }
+  for (const url of PAGES.slice(1)) { await page.goto(url); await page.evaluate(() => document.fonts.ready); expect(await x('nav a'), url).toEqual(tabs); }
   expect(await page.locator('html').evaluate((el) => getComputedStyle(el).scrollbarGutter)).toBe('stable');
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } }), bare = await context.newPage(); await bare.goto('http://127.0.0.1:4173/'); expect((await bare.locator('.still').boundingBox()).y).toBeCloseTo(still.y, 0); await context.close();
 });
@@ -410,7 +523,8 @@ test('AI-readable and sitemap files match current SEO positioning', async () => 
   const sitemapXsl = fs.readFileSync(path.join(rootDir, 'sitemap.xsl'), 'utf8');
   expect(sitemap).toContain('<lastmod>2026-12-02</lastmod>');
   expect(sitemap).not.toContain('<lastmod>2026-05-24</lastmod>');
-  expect((sitemap.match(/<url>/g) || []).length).toBe(5);
+  expect((sitemap.match(/<url>/g) || []).length).toBe(6);
+  expect(sitemap).toContain('<loc>https://arabinda07.github.io/shelf/</loc>');
   expect(sitemap).toContain('<loc>https://arabinda07.github.io/work/</loc>');
   expect(sitemap).toContain('<loc>https://arabinda07.github.io/</loc>');
   expect(sitemap).toContain('<loc>https://arabinda07.github.io/llms.txt</loc>');

@@ -2,7 +2,7 @@
 
 [Live site](https://arabinda07.github.io/) · Data Analyst & BI Consultant, India.
 
-Three pages, Home, Work and Writing (empty for now), built with Astro. The design is described in DESIGN.md and the content rules in PRODUCT.md.
+Home, Work, Writing and Shelf are built with Astro. The design is described in DESIGN.md and the content rules in PRODUCT.md.
 
 ## Development
 
@@ -11,7 +11,7 @@ Use Node 24 and npm. From a fresh checkout run `npm ci`. If Chrome is unavailabl
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Serve Astro at http://127.0.0.1:5173 |
-| `npm run art` | Redraw all three pixel art models into public/art |
+| `npm run art` | Redraw all four pixel art models into public/art |
 | `python scripts/generate_web_assets.py` | Rebuild the portraits, lamp icons and share images with Pillow and WOFF2 font support |
 | `npm run check` | Check Astro and TypeScript |
 | `npm run build` | Generate the static site in dist/ |
@@ -24,6 +24,7 @@ Stop any manual preview before running the tests.
 
 - `src/layouts/Page.astro` holds the head, name, photo fan, navigation, contact links and model. `src/pages/` holds the text of each page.
 - `src/components/Photo.astro` picks the right size of a work photo.
+- Shelf uses public title and detail pairs in `src/data/films.json`, `series.json` and `books.json`. Edit the three groupings in `src/pages/shelf.astro`. The build checks each selection against its list. Keep private catalogs, file paths and notes out of these files.
 - `src/scripts/still.js` plays the models and `src/scripts/page.js` runs the clock, theme, Pause and photo fan.
 - `src/styles.css` is the only stylesheet.
 - The photos in the fan are stand-ins: replace the `photos` list in Page.astro. The résumé is `public/assets/resume.pdf`.

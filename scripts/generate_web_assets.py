@@ -84,6 +84,7 @@ def save_social_cards():
         ("durgapur", "Arabinda Saha", "Data Analyst & BI Consultant"),
         ("launch", "Selected work", "Arabinda Saha"),
         ("desk", "Writing", "Arabinda Saha"),
+        ("shelf", "Shelf", "Arabinda Saha"),
     ]:
         art = Image.open(ROOT / "public" / "art" / f"{scene}-night.png").convert("RGBA")
         art = art.crop(art.getbbox())

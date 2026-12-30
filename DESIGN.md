@@ -7,7 +7,7 @@ description: Quiet text pages, each with one pixel art model.
 
 ## Overview
 
-Three pages, Home, Work and Writing. The text is the site; each page has one surprise, a small pixel art model of a real or imagined place. Everything else stays quiet.
+Four pages, Home, Work, Writing and Shelf. Each page pairs text with one small pixel art model of a real or imagined place. Everything else stays quiet.
 
 - One text size (15.5 px). Weight and colour do the ranking.
 - Links are never underlined. They are darker and heavier than the text around them.
@@ -35,14 +35,18 @@ Inter for text, Tiro Bangla for the name and the navigation. Both are served fro
 
 ## The models
 
-Each is a block of land cut from a larger world, with earth and water showing on its sides. Home is the Durgapur Barrage; Work is an imagined launch day at the Stellar Space Quiz; Writing is a desk with a blank notebook, a still, while there are no posts.
+Each is a slice of a larger world. Home shows the Durgapur Barrage. Work imagines launch day at the Stellar Space Quiz. Writing has a desk with a blank notebook. Shelf has a reading corner with a television and a green armchair.
 
-- Drawn by `durgapur.mjs`, `launch.mjs` and `desk.mjs` in `scripts/art` into `public/art`. Run `npm run art` after changing one.
+- Drawn by `durgapur.mjs`, `launch.mjs`, `desk.mjs` and `shelf.mjs` in `scripts/art` into `public/art`. Run `npm run art` after changing one.
 - One art pixel is a whole number of screen pixels. `--x --y --w --h` in `src/styles.css` say where the block sits on its canvas, and `--s` is its scale. Update them if the block changes size.
 - At most about 540 x 430 px. Judge them at that size first and enlarged second: the hero must still read when blurred.
-- From 1360 px wide the model stands beside the text and stays put. Below that it follows the text.
+- At 1280 × 560 px and above, the model stays beside the text in a 528 px column. Its ground sits at the lower of the two y values `100vh - 128px` and `55vh + 200px`. At 2× the desk sits 16 px higher. Keep the optical offsets with the models, including the room's moving layer.
+- Leave 12 px to the description, two 24 px lines for the description or Shelf selection, then a 44 px row for the clock, theme and optional playback control. Keep the final space empty on static pages.
+- In the stacked layout the model follows the text, except on Shelf where it stays above the index. Clip the flight inside the footer so it clears the contact links.
 - `src/scripts/still.js` plays the motion. With reduced motion or no script, the still picture stays.
 
 ## Motion
 
 Small and rare. The photo fan has a slight bounce. The rocket leaves after about 45 seconds, then 90 to 150 seconds after each launch ends. Pause stops everything.
+
+On Shelf, selecting a film or series changes the TV picture. Selecting a book opens it on the chair. Keyboard input and reduced motion skip the transition. The index works without JavaScript.

@@ -15,7 +15,8 @@ const jsonLd = graph && JSON.stringify({ '@context': 'https://schema.org', '@gra
 // Stand-ins until the personal photos arrive. The first one is on top.
 const photos = ['/assets/profile-360.webp', ...['stellar-space-quiz/01-img-5139', 'stellar-space-quiz/02-p1000676', 'competitive-edge/01-competitive-edge-dbsk-june', 'career-assessment/01-img-20250917-wa0023'].map((p) => `/assets/work-photos/optimized/${p}-480w.webp`)];
 const lean = ['--r:-3deg;--y:1px', '--r:-4deg;--y:-4px', '--r:5deg;--y:3px', '--r:-6deg;--y:-3px', '--r:9deg;--y:5px'];
-const tabs = [['/', 'Home'], ['/work/', 'Work'], ['/writing/', 'Writing']];
+const tabs = [['/', 'Home'], ['/work/', 'Work'], ['/writing/', 'Writing'], ['/shelf/', 'Shelf']];
+const moving = art === 'durgapur' || art === 'launch';
 // Outline icons from Lucide (ISC licence).
 const contact = [
   ['Email', 'mailto:robinsaha434@gmail.com', '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'],
@@ -93,15 +94,19 @@ const contact = [
       {contact.map(([label, href, icon]) => <li><a href={href} aria-label={label}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon} /></a></li>)}
     </ul>
   </main>
+  <footer>
+    <div class="still" data-art={art} role="img" aria-label={artLabel}><canvas width="640" height={artHeight}></canvas></div>
+    <div class="description">
+      <slot name="selection" />
+      <span>{caption}</span>
+    </div>
+    <div class="caption">
+      <time id="clock"></time>
+      <button type="button" id="theme" disabled><span class="to-night">Switch to night</span><span class="to-day">Switch to day</span></button>
+      {moving && <button type="button" id="motion" disabled><span class="pause">Pause</span><span class="play">Play</span></button>}
+    </div>
+  </footer>
 </div>
-<footer>
-  <div class="still" data-art={art} role="img" aria-label={artLabel}><canvas width="640" height={artHeight}></canvas></div>
-  <div class="caption">
-    <span><time id="clock"></time>{caption}</span>
-    <button type="button" id="theme" disabled><span class="to-night">Switch to night</span><span class="to-day">Switch to day</span></button>
-    {!empty && <button type="button" id="motion" disabled><span class="pause">Pause</span><span class="play">Play</span></button>}
-  </div>
-</footer>
 <script is:inline>
   // In the page itself, so the time does not wait for a file. After the footer: inside it, the caption would paint in two steps.
   (() => {
@@ -109,7 +114,7 @@ const contact = [
     tick(); setInterval(tick, 10000);
   })();
 </script>
-{!empty && <script is:inline src={`/art/${art}-moving.js`}></script>}
+{moving && <script is:inline src={`/art/${art}-moving.js`}></script>}
 <script>import '../scripts/page.js';</script>
 </body>
 </html>

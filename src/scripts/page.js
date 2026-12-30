@@ -5,7 +5,11 @@ const $ = id => document.getElementById(id), root = document.documentElement;
 const theme = $('theme'), motion = $('motion');
 const labels = () => { motion?.classList.toggle('paused', !scene.playing); document.querySelector('meta[name=theme-color]').content = getComputedStyle(root).getPropertyValue('--bg').trim(); };
 theme.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('arabinda-theme', root.dataset.theme); } catch {} scene.theme(); labels(); };
-if (motion) { motion.onclick = () => { scene.toggle(); labels(); }; motion.disabled = false; }
+if (motion && scene.moves) {
+  scene.reduced.addEventListener('change', () => { scene.preference(); labels(); });
+  motion.onclick = () => { scene.toggle(); labels(); };
+  motion.disabled = false;
+}
 labels(); theme.disabled = false;
 // Fetch the other theme's still once the page is done, so the model does not blink out on the first switch.
 addEventListener('load', () => { const art = document.querySelector('.still').dataset.art; new Image().src = `/art/${art}-${root.dataset.theme === 'dark' ? 'day' : 'night'}.png`; });

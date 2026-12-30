@@ -1,0 +1,64 @@
+---
+import Page from '../layouts/Page.astro';
+import films from '../data/films.json';
+import series from '../data/series.json';
+import books from '../data/books.json';
+
+const sections = [
+  { name: 'Films', kind: 'Film', items: films },
+  { name: 'TV series', kind: 'TV', items: series },
+  { name: 'Reading', kind: 'Book', items: books },
+];
+const selections = [
+  ['What happens after work?', 'Asha Jaoar Majhe', 'Midnight Diner: Tokyo Stories', 'A Window Lived in the Wall'],
+  ['Can you change the future?', 'Arrival', 'Devs', 'Exhalation'],
+  ['What does power cost?', 'The Death of Stalin', 'The Crown', 'Human Acts'],
+];
+---
+<Page
+  path="/shelf/"
+  title="Shelf | Arabinda Saha"
+  description="Films and TV series I’ve watched, books I’ve read, and a few connections between them. Browse Arabinda Saha’s shelf or search by title, year or name."
+  art="shelf"
+  artHeight={250}
+  artLabel="A pixel-art reading corner with a green armchair, a lamp, shelves of books and a wooden television."
+  shareAlt="Arabinda Saha’s Shelf. A lamp lights a bookcase beside a green armchair and a television at night."
+  caption="A reading corner in Durgapur"
+>
+  <h1 class="sr">Shelf</h1>
+  <p>From what I’ve watched and read, a film, a series and a book for each question.</p>
+  <div class="selections">
+    {selections.map(([question, ...titles]) => (
+      <section>
+        <h2>{question}</h2>
+        <ul>
+          {titles.map((title, i) => {
+            const row = sections[i].items.findIndex(([name]) => name === title);
+            if (row < 0) throw new Error(`Missing shelf title: ${title}`);
+            return <li><button disabled data-pick={`${i}-${row}`}>{title}<span aria-hidden="true">{sections[i].kind}</span></button></li>;
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+  <search hidden>
+    <input type="search" aria-label="Search the shelf" placeholder="Search the shelf" autocomplete="off" />
+    <output aria-live="polite"></output>
+  </search>
+  <ul class="tree" id="catalog">
+    {sections.map(({ name, kind, items }, i) => (
+      <li><details>
+        <summary class="folder">{name} <span>{items.length}</span></summary>
+        <ul>
+          {items.map(([title, detail], j) => (
+            <li><button disabled data-pick={`${i}-${j}`} data-kind={kind}>
+              <b>{title}</b><span>{detail}</span>
+            </button></li>
+          ))}
+        </ul>
+      </details></li>
+    ))}
+  </ul>
+  <p slot="selection" id="now" aria-live="polite" aria-atomic="true" hidden><b></b><span></span></p>
+  <script>import '../scripts/shelf.js';</script>
+</Page>

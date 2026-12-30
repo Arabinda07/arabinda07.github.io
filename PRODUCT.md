@@ -34,7 +34,7 @@ The voice should feel like a calm room where messy work becomes easier to see. I
 
 ## Aesthetic Direction
 
-Two quiet text pages, each with one polished pixel art model. DESIGN.md has the details.
+Quiet text pages, each with one polished pixel art model. Shelf is a personal reading and viewing index. Keep it separate from the professional evidence on Home and Work. DESIGN.md has the details.
 
 The portfolio is a brand surface, not an app dashboard. Its job is to communicate judgment and credibility through rhythm, type, artifacts, and structure.
 

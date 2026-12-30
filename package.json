@@ -9,7 +9,7 @@
     "test:smoke": "npm run build && playwright test",
     "build": "astro build",
     "check": "astro check",
-    "art": "node scripts/art/durgapur.mjs && node scripts/art/launch.mjs && node scripts/art/desk.mjs"
+    "art": "node scripts/art/durgapur.mjs && node scripts/art/launch.mjs && node scripts/art/desk.mjs && node scripts/art/shelf.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

@@ -18,24 +18,24 @@ export const scene = (() => {
     },
   }[name] || {};
   const next = Object.fromEntries(Object.entries(act).map(([part, a]) => [part, a[1]])), step = {};
-  const moves = typeof MOVING !== 'undefined'; // the desk is only a still
-  let playing = moves && !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false, art = null, t = 0, last = 0, timer = 0, shown = '';
+  const moves = typeof MOVING !== 'undefined', reduced = matchMedia('(prefers-reduced-motion: reduce)'), pending = new Set();
+  let playing = moves && !reduced.matches, paused = false, seen = false, art = null, t = 0, last = 0, timer = 0, shown = '';
 
   const mode = () => root.dataset.theme === 'dark' ? 'dark' : 'light';
   const picture = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
   const paint = (to, sheet, [x, y, w, h, , row], f = 0, X = x, Y = y) => to.drawImage(sheet, 0, row + f * h, w, h, X, Y, w, h);
   const loops = m => Object.entries(MOVING[m]).filter(([part]) => part !== 'launch' && (rate[part] || sway[part] || act[part] || part === 'kids'));
-  async function load() {
-    const m = mode(), all = MOVING[m], file = `/art/${name}-${m === 'dark' ? 'night' : 'day'}`;
+  async function load(m) {
+    const all = MOVING[m], file = `/art/${name}-${m === 'dark' ? 'night' : 'day'}`;
     const [still, sheet] = await Promise.all([picture(file + '.png'), picture(file + '-moving.png')]);
-    if (m !== mode()) return; // switched again while loading
+    if (m !== mode() || !playing) return;
     // Cut every moving pixel out of the still, so clear frames really are clear, then lay down the empty road or pad.
     const base = Object.assign(document.createElement('canvas'), { width: cv.width, height: cv.height }), b = base.getContext('2d');
     b.drawImage(still, 0, 0); b.globalCompositeOperation = 'destination-out';
     for (const [, p] of loops(m)) for (let f = 0; f < p[4]; f++) paint(b, sheet, p, f);
     if (all.launch) paint(b, sheet, all.launch);
     b.globalCompositeOperation = 'source-over'; paint(b, sheet, all.road);
-    art = { m, base, sheet }; shown = ''; draw(); box.classList.add('live');
+    art = { m, base, sheet }; shown = ''; draw(); box.classList.add('live'); wake();
   }
   function frame(part, n) {
     if (rate[part]) return Math.floor(t * rate[part]) % n;
@@ -61,17 +61,28 @@ export const scene = (() => {
     g.restore();
     if (all.near) paint(g, art.sheet, all.near);
   }
-  function tick() { const now = performance.now(); t += Math.min(.2, (now - last) / 1000); last = now; if (art) draw(); }
+  function tick() { const now = performance.now(); t += Math.min(.2, (now - last) / 1000); last = now; draw(); }
   function wake() {
-    const run = playing && seen && !document.hidden;
-    if (run && (!art || art.m !== mode())) load().catch(() => {}); // the still remains if this fails
-    if (run && !timer) { last = performance.now(); timer = setInterval(tick, 50); } else if (!run && timer) { clearInterval(timer); timer = 0; }
+    const run = playing && seen && !document.hidden, m = mode();
+    if (run && !art && !pending.has(m)) {
+      pending.add(m);
+      load(m).catch(() => {}).finally(() => pending.delete(m)); // the still remains if this fails
+    }
+    if (run && art && !timer) { last = performance.now(); timer = setInterval(tick, 50); }
+    else if ((!run || !art) && timer) { clearInterval(timer); timer = 0; }
   }
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(box);
   document.addEventListener('visibilitychange', wake);
   return {
-    theme() { box.classList.remove('live'); if (art) load().catch(() => {}); wake(); },
-    toggle() { playing = !playing; wake(); },
+    moves, reduced,
+    theme() {
+      if (!moves) return;
+      art = null;
+      g.clearRect(0, 0, cv.width, cv.height);
+      box.classList.remove('live'); wake();
+    },
+    preference() { playing = !paused && !reduced.matches; wake(); },
+    toggle() { playing = !playing; paused = !playing; wake(); },
     get playing() { return playing; },
   };
 })();
