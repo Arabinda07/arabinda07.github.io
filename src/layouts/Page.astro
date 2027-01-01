@@ -9,14 +9,8 @@ interface Props {
   art: string; artHeight: number; artLabel: string; caption: string; shareAlt: string;
 }
 const { path, title, description, graph, empty, art, artHeight, artLabel, caption, shareAlt } = Astro.props;
-import { readFileSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-
-function preview(channel: 'og' | 'x') {
-  const file = `assets/${art}-${channel}.png`;
-  const hash = createHash('sha256').update(readFileSync('public/' + file)).digest('hex').slice(0, 12);
-  return new URL(`/${file}?v=${hash}`, Astro.site).href;
-}
+import { preview as sharePreview } from './share-preview.mjs';
+const preview = (channel: 'og' | 'x') => sharePreview(art, channel);
 const image = preview('og');
 const home = path === '/', url = new URL(path, Astro.site).href, Name = home ? 'h1' : 'p';
 const entities = graph?.map(item => ('@type' in item && item['@type'] === 'ProfilePage')
