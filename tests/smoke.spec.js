@@ -308,6 +308,9 @@ test('a link from Home opens its project on Work', async ({ page }) => {
 
 test('the photo fan opens from the keyboard, with a visible focus ring', async ({ page }) => {
   await page.goto('/'); await page.keyboard.press('Tab'); const fan = page.getByRole('button', { name: 'Fan out photos' }); await expect(fan).toBeFocused();
+  const portrait = fan.locator('img').last();
+  await expect(portrait).toHaveAttribute('src', '/assets/profile-360.webp');
+  await expect.poll(() => portrait.evaluate(img => img.naturalWidth)).toBe(360);
   expect(await fan.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe('solid'); await page.keyboard.press('Enter'); await expect(fan).toHaveAttribute('aria-expanded', 'true');
 });
 
@@ -368,7 +371,7 @@ test('planned web assets and SEO files exist', async () => {
   );
   expect(manifest.description).toContain('Data Analyst & BI Consultant in Durgapur, India');
   expect(manifest.description).toContain('independent apps');
-  expect(fs.readdirSync(path.join(rootDir, 'assets')).filter(name => /^profile-.*\.webp$/.test(name))).toEqual([]);
+  expect(fs.existsSync(path.join(rootDir, 'assets/profile-360.webp'))).toBe(true);
 
   const expectedDimensions = {
     'assets/favicon-16x16.png': [16, 16],

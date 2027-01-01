@@ -21,7 +21,7 @@ if (!empty && !home) {
     ...(graph ? { mainEntity: { '@id': url + '#selected-work' } } : {}) });
 }
 const jsonLd = entities.length > 0 && JSON.stringify({ '@context': 'https://schema.org', '@graph': entities }).replaceAll('<', '\\u003c');
-const photos = ['/assets/android-chrome-192x192.png', ...['stellar-space-quiz/01-img-5139', 'stellar-space-quiz/02-p1000676', 'competitive-edge/01-competitive-edge-dbsk-june', 'career-assessment/01-img-20250917-wa0023'].map((p) => `/assets/work-photos/optimized/${p}-480w.webp`)];
+const photos = ['/assets/profile-360.webp', ...['stellar-space-quiz/01-img-5139', 'stellar-space-quiz/02-p1000676', 'competitive-edge/01-competitive-edge-dbsk-june', 'career-assessment/01-img-20250917-wa0023'].map((p) => `/assets/work-photos/optimized/${p}-480w.webp`)];
 const lean = ['--r:-3deg;--y:1px', '--r:-4deg;--y:-4px', '--r:5deg;--y:3px', '--r:-6deg;--y:-3px', '--r:9deg;--y:5px'];
 const tabs = [['/', 'Home'], ['/work/', 'Work'], ['/writing/', 'Writing'], ['/shelf/', 'Shelf']];
 const moving = art === 'durgapur' || art === 'launch';
