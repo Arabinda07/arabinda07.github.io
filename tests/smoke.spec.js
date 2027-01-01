@@ -92,9 +92,11 @@ for (const [url, scene, subject] of [
   for (const [key, suffix, height] of [['og', 'og', 630], ['twitter', 'x', 600]]) {
     const file = `assets/${scene}-${suffix}.png`;
     const version = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(rootDir, file))).digest('hex').slice(0, 12);
-    expect(await meta(`${key}:image`)).toBe(`https://arabinda07.github.io/${file}?v=${version}`);
+    const card = `/brand/${scene}-${suffix}-${version}.png`;
+    expect(await meta(`${key}:image`)).toBe(`https://arabinda07.github.io${card}`);
     expect(await meta(`${key}:image:alt`)).toContain(subject);
-    const response = await request.get('/' + file + '?v=' + version);
+    const response = await request.get(card);
+    expect(await response.body()).toEqual(fs.readFileSync(path.join(rootDir, file)));
     expect(response.ok()).toBe(true);
     expect(response.headers()['content-type']).toContain('image/png');
     expect(readPngSize(path.join(rootDir, file))).toEqual({ width: 1200, height });
@@ -360,6 +362,10 @@ test('planned web assets and SEO files exist', async () => {
     expect(fs.statSync(absolutePath).size, `${file} should not be empty`).toBeGreaterThan(0);
   }
 
+  for (const [icon, original] of [['lamp.ico', 'favicon.ico'], ['lamp-32.png', 'assets/favicon-32x32.png'], ['lamp-96.png', 'assets/favicon-96x96.png'], ['lamp-180.png', 'assets/apple-touch-icon.png']]) {
+    expect(fs.readFileSync(path.join(rootDir, 'brand', icon))).toEqual(fs.readFileSync(path.join(rootDir, original)));
+    expect(fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8')).toContain(`href="/brand/${icon}"`);
+  }
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'site.webmanifest'), 'utf8'));
   expect(manifest.theme_color).toBe('#fafbfb');
   expect(manifest.background_color).toBe('#fafbfb');

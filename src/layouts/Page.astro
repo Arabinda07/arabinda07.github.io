@@ -10,7 +10,7 @@ interface Props {
 }
 const { path, title, description, graph, empty, art, artHeight, artLabel, caption, shareAlt } = Astro.props;
 import { preview as sharePreview } from './share-preview.mjs';
-const preview = (channel: 'og' | 'x') => sharePreview(art, channel, Astro.site);
+const preview = (channel: 'og' | 'x') => new URL(`/brand/${sharePreview(art, channel)}`, Astro.site).href;
 const image = preview('og');
 const home = path === '/', url = new URL(path, Astro.site).href, Name = home ? 'h1' : 'p';
 const entities = graph?.map(item => ('@type' in item && item['@type'] === 'ProfilePage')
@@ -46,10 +46,10 @@ const contact = [
   <meta name="theme-color" content="#fafbfb" />
   <link rel="canonical" href={url} />
 
-  <link rel="icon" href="/favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96x96.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <link rel="icon" href="/brand/lamp.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/brand/lamp-32.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/brand/lamp-96.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/brand/lamp-180.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
   {home && <link rel="describedby" type="text/markdown" href="/profile.md" />}
