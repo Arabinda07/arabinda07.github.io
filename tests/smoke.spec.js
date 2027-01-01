@@ -37,29 +37,6 @@ function readJpegSize(filePath) {
   throw new Error(`Could not read JPEG size for ${filePath}`);
 }
 
-function readWebpSize(filePath) {
-  const buffer = fs.readFileSync(filePath);
-  if (buffer.toString('ascii', 0, 4) !== 'RIFF' || buffer.toString('ascii', 8, 12) !== 'WEBP') {
-    throw new Error(`Expected WebP file, got ${filePath}`);
-  }
-
-  const chunk = buffer.toString('ascii', 12, 16);
-  if (chunk === 'VP8X') {
-    return {
-      width: buffer.readUIntLE(24, 3) + 1,
-      height: buffer.readUIntLE(27, 3) + 1,
-    };
-  }
-
-  if (chunk === 'VP8 ') {
-    return {
-      width: buffer.readUInt16LE(26) & 0x3fff,
-      height: buffer.readUInt16LE(28) & 0x3fff,
-    };
-  }
-
-  throw new Error(`Unsupported WebP chunk ${chunk} in ${filePath}`);
-}
 
 for (const url of PAGES) test(`only the built site is served and local links resolve on ${url}`, async ({ page, request }) => {
   await page.goto(url);
@@ -84,7 +61,7 @@ for (const url of PAGES) test(`only the built site is served and local links res
   }
 });
 
-for (const [url, title, type] of [['/', 'Arabinda Saha | Data Analyst & BI Consultant, India', 'Person'], ['/work/', 'Work | Arabinda Saha, Data Analyst & BI Consultant', 'ItemList']]) test(`head carries search and sharing details on ${url}`, async ({ page }) => {
+for (const [url, title, type] of [['/', 'Arabinda Saha | Data Analyst & BI Consultant, India', 'Person'], ['/work/', 'Power BI Dashboards, School Programs & Apps | Arabinda Saha', 'ItemList']]) test(`head carries search and sharing details on ${url}`, async ({ page }) => {
   await page.goto(url); const full = 'https://arabinda07.github.io' + url, meta = (key) => page.locator(`meta[name="${key}"], meta[property="${key}"]`).getAttribute('content');
   await expect(page).toHaveTitle(title);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', full);
@@ -93,7 +70,9 @@ for (const [url, title, type] of [['/', 'Arabinda Saha | Data Analyst & BI Consu
   const description = await meta('description'); expect(description).toMatch(/Power BI/); expect(description.length).toBeGreaterThanOrEqual(140); expect(description.length).toBeLessThanOrEqual(170);
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph']; expect(graph.some((item) => item['@type'] === type)).toBe(true);
   if (type === 'ItemList') { expect(graph[0].itemListElement).toHaveLength(9); return; }
-  const person = graph.find((item) => item['@type'] === 'Person'); expect(person.jobTitle).toContain('Data Consultant'); expect(person.image).toBe('https://arabinda07.github.io/assets/profile-1080.webp'); expect(fs.existsSync(path.join(rootDir, 'assets/profile-1080.webp'))).toBe(true);
+  expect(graph[0].jobTitle).toBe('Data Consultant');
+  expect(graph[0].image).toBeUndefined();
+  expect(graph[2].primaryImageOfPage).toBe(await meta('og:image'));
   expect(graph.map((item) => item['@type'])).toEqual(['Person', 'WebSite', 'ProfilePage']);
 });
 
@@ -112,9 +91,10 @@ for (const [url, scene, subject] of [
   expect(await meta('og:image:height')).toBe('630');
   for (const [key, suffix, height] of [['og', 'og', 630], ['twitter', 'x', 600]]) {
     const file = `assets/${scene}-${suffix}.png`;
-    expect(await meta(`${key}:image`)).toBe(`https://arabinda07.github.io/${file}`);
+    const version = require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(rootDir, file))).digest('hex').slice(0, 12);
+    expect(await meta(`${key}:image`)).toBe(`https://arabinda07.github.io/${file}?v=${version}`);
     expect(await meta(`${key}:image:alt`)).toContain(subject);
-    const response = await request.get('/' + file);
+    const response = await request.get('/' + file + '?v=' + version);
     expect(response.ok()).toBe(true);
     expect(response.headers()['content-type']).toContain('image/png');
     expect(readPngSize(path.join(rootDir, file))).toEqual({ width: 1200, height });
@@ -363,8 +343,6 @@ test('planned web assets and SEO files exist', async () => {
     'assets/photos/ChatGPT Image May 31, 2026, 12_53_27 PM (8).png',
     'assets/photos/ChatGPT Image May 31, 2026, 12_53_29 PM (9).png',
     'assets/Profile picture.png',
-    'assets/profile-540.webp',
-    'assets/profile-1080.webp',
     'assets/og-image.png',
     'assets/og-image.jpg',
     'assets/twitter-image.png',
@@ -388,8 +366,9 @@ test('planned web assets and SEO files exist', async () => {
       'assets/android-chrome-512x512.png',
     ])
   );
-  expect(manifest.description).toContain('Data Analyst & BI / Data Consultant in India');
-  expect(manifest.description).toContain('selected web/product work');
+  expect(manifest.description).toContain('Data Analyst & BI Consultant in Durgapur, India');
+  expect(manifest.description).toContain('independent apps');
+  expect(fs.readdirSync(path.join(rootDir, 'assets')).filter(name => /^profile-.*\.webp$/.test(name))).toEqual([]);
 
   const expectedDimensions = {
     'assets/favicon-16x16.png': [16, 16],
@@ -417,12 +396,8 @@ test('planned web assets and SEO files exist', async () => {
   }
 
   expect(readPngColorType(path.join(sourceDir, 'assets/Profile picture.png'))).toBe(6);
-  expect(readWebpSize(path.join(rootDir, 'assets/profile-540.webp'))).toEqual({ width: 540, height: 540 });
-  expect(readWebpSize(path.join(rootDir, 'assets/profile-1080.webp'))).toEqual({ width: 1080, height: 1080 });
   expect(readJpegSize(path.join(rootDir, 'assets/og-image.jpg'))).toEqual({ width: 1200, height: 630 });
   expect(readJpegSize(path.join(rootDir, 'assets/twitter-image.jpg'))).toEqual({ width: 1200, height: 675 });
-  expect(fs.statSync(path.join(rootDir, 'assets/profile-540.webp')).size).toBeLessThan(40 * 1024);
-  expect(fs.statSync(path.join(rootDir, 'assets/profile-1080.webp')).size).toBeLessThan(90 * 1024);
   expect(fs.statSync(path.join(rootDir, 'assets/og-image.jpg')).size).toBeLessThan(140 * 1024);
   expect(fs.statSync(path.join(rootDir, 'assets/twitter-image.jpg')).size).toBeLessThan(140 * 1024);
 });
@@ -521,19 +496,19 @@ test('AI-readable and sitemap files match current SEO positioning', async () => 
 
   const sitemap = fs.readFileSync(path.join(rootDir, 'sitemap.xml'), 'utf8');
   const sitemapXsl = fs.readFileSync(path.join(rootDir, 'sitemap.xsl'), 'utf8');
-  expect(sitemap).toContain('<lastmod>2026-12-02</lastmod>');
+  expect(sitemap).toContain('<lastmod>2027-01-01</lastmod>');
   expect(sitemap).not.toContain('<lastmod>2026-05-24</lastmod>');
-  expect((sitemap.match(/<url>/g) || []).length).toBe(6);
+  expect((sitemap.match(/<url>/g) || []).length).toBe(3);
   expect(sitemap).toContain('<loc>https://arabinda07.github.io/shelf/</loc>');
   expect(sitemap).toContain('<loc>https://arabinda07.github.io/work/</loc>');
   expect(sitemap).toContain('<loc>https://arabinda07.github.io/</loc>');
-  expect(sitemap).toContain('<loc>https://arabinda07.github.io/llms.txt</loc>');
-  expect(sitemap).toContain('<loc>https://arabinda07.github.io/profile.md</loc>');
-  expect(sitemap).toContain('<loc>https://arabinda07.github.io/okf/index.md</loc>');
+  expect(sitemap).not.toContain('<loc>https://arabinda07.github.io/llms.txt</loc>');
+  expect(sitemap).not.toContain('<loc>https://arabinda07.github.io/profile.md</loc>');
+  expect(sitemap).not.toContain('<loc>https://arabinda07.github.io/okf/index.md</loc>');
   expect(sitemap).not.toContain('dulhan-dream-desk.vercel.app');
   expect(sitemap).not.toContain('reflections-sanctuary.space');
   expect(sitemap).not.toContain('parichay-your-story.vercel.app');
-  expect(sitemapXsl).toContain('Arabinda Saha — Data Analyst &amp; BI / Data Consultant');
+  expect(sitemapXsl).toContain('Arabinda Saha — Data Analyst &amp; BI Consultant');
   expect(sitemapXsl).not.toContain('Data Systems Consultant');
 });
 

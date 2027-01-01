@@ -62,21 +62,6 @@ def save_icon_set():
         tile.save(ASSETS / f"{name}.png", optimize=True)
 
 
-def save_profile_variants():
-    profile_path = ROOT / "assets" / "Profile picture.png"
-    if not profile_path.exists():
-        raise FileNotFoundError(f"Missing profile asset: {profile_path}")
-
-    profile = Image.open(profile_path).convert("RGBA")
-    for size in (360, 540, 1080):
-        profile.resize((size, size), Image.Resampling.LANCZOS).save(
-            ASSETS / f"profile-{size}.webp",
-            "WEBP",
-            quality=75,
-            method=6,
-        )
-
-
 def save_social_cards():
     title_font = ImageFont.truetype(FONTS / "tiro-bangla.woff2", 77)
     subtitle_font = ImageFont.truetype(FONTS / "inter.woff2", 32)
@@ -113,5 +98,4 @@ def save_social_cards():
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     save_icon_set()
-    save_profile_variants()
     save_social_cards()

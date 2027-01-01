@@ -14,7 +14,7 @@ Source of record: https://arabinda07.github.io/
 - [Competitive Edge — Diagnostic Assessment Analytics](work/competitive-edge.md) — Case study: assessment analytics across ~1,000 students and ~10 schools.
 - [LKS Internal Performance Dashboard Work](work/lks-performance-dashboard.md) — Case study: internal BI dashboards for a national law firm (functional level).
 - [Career Assessment Tool](work/career-assessment-tool.md) — Project: career assessment workflow piloted with 500+ students.
-- [Stellar Space Quiz](work/stellar-space-quiz.md) — Project: ISRO-partnered National Space Day quiz reaching 600+ schools.
+- [Stellar Space Quiz](work/stellar-space-quiz.md) — Project: ISRO merchandise-partnered National Space Day quiz reaching 600+ schools.
 - [School Programs, STEM & LMS Work](work/school-programs.md) — Project: school-program operations across 5+ schools, 1,500+ students.
 - [Shubho Biye: Bengali Wedding Planner](work/shubho-biye.md) — Web application: live collaborative Bengali wedding planner.
 - [Reflections: Private Writing Journal](work/reflections.md) — Web application: live private writing journal.

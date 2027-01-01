@@ -2,8 +2,12 @@
 
 > Data Analyst & BI Consultant in India. Builds Power BI dashboards, SQL/Python analytics, education analytics, and independent web products.
 
+## Portfolio
+- [Work](https://arabinda07.github.io/work/): Dashboards, school programs and four apps.
+- [Shelf](https://arabinda07.github.io/shelf/): Films, TV series and books.
+
 ## Who Arabinda Saha is
-Arabinda Saha is a Data Analyst and Business Intelligence professional in India, currently a Data Consultant at Lakshmikumaran & Sridharan. He builds Power BI dashboards and analytics workflows using SQL, Python, Pandas and DAX that make work, numbers, and next steps easier to see and act on.
+Arabinda Saha is a Data Analyst and Business Intelligence professional in India, currently a Data Consultant at Lakshmikumaran & Sridharan. He automates quarterly reporting on billing, cases and attorney allocations using PostgreSQL, Python, Pandas and Power BI. See [performance dashboards](https://arabinda07.github.io/work/#dashboards).
 
 ## Best-fit opportunities (India)
 - Data Analyst

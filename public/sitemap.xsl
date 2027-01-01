@@ -139,7 +139,7 @@
 				</table>
 				
 				<div class="footer">
-					Arabinda Saha — Data Analyst &amp; BI / Data Consultant
+					Arabinda Saha — Data Analyst &amp; BI Consultant
 				</div>
 			</div>
 		</body>

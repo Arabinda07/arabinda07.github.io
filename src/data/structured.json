@@ -1,225 +1,197 @@
-  {
-"@context": "https://schema.org",
-"@graph": [
-  {
-    "@type": "Person",
-    "@id": "https://arabinda07.github.io/#person",
-    "name": "Arabinda Saha",
-    "url": "https://arabinda07.github.io/",
-    "mainEntityOfPage": "https://arabinda07.github.io/",
-    "image": "https://arabinda07.github.io/assets/profile-1080.webp",
-    "jobTitle": ["Data Analyst", "Business Intelligence Analyst", "Data Consultant"],
-    "description": "Arabinda Saha is a Data Analyst and Business Intelligence professional in India, currently a Data Consultant at Lakshmikumaran & Sridharan. He builds Power BI dashboards and analytics workflows using SQL, Python, Pandas and DAX, with a background in education-sector analytics at scale and independent web products.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Durgapur",
-      "addressRegion": "West Bengal",
-      "addressCountry": "IN"
-    },
-    "homeLocation": {
-      "@type": "Place",
-      "name": "Durgapur, India"
-    },
-    "alumniOf": [
-      {
-        "@type": "CollegeOrUniversity",
-        "name": "Jadavpur University"
-      }
-    ],
-    "hasOccupation": {
-      "@type": "Occupation",
-      "name": "Data Analyst",
-      "occupationalCategory": "Data Analyst, Business Intelligence Analyst",
-      "occupationLocation": [
-        { "@type": "City", "name": "Delhi" },
-        { "@type": "City", "name": "Mumbai" },
-        { "@type": "City", "name": "Bengaluru" },
-        { "@type": "City", "name": "Hyderabad" },
-        { "@type": "City", "name": "Pune" },
-        { "@type": "City", "name": "Gurugram" },
-        { "@type": "City", "name": "Kolkata" },
-        { "@type": "Country", "name": "India" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://arabinda07.github.io/#person",
+      "name": "Arabinda Saha",
+      "url": "https://arabinda07.github.io/",
+      "mainEntityOfPage": "https://arabinda07.github.io/",
+      "jobTitle": "Data Consultant",
+      "description": "Arabinda Saha is a data analyst and BI consultant in Durgapur, India. He builds Power BI dashboards and automates quarterly reporting at Lakshmikumaran & Sridharan.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Durgapur",
+        "addressRegion": "West Bengal",
+        "addressCountry": "IN"
+      },
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Durgapur, India"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Jadavpur University"
+        }
       ],
-      "skills": [
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Lakshmikumaran & Sridharan",
+        "url": "https://www.lakshmisri.com/"
+      },
+      "email": "robinsaha434@gmail.com",
+      "sameAs": [
+        "https://github.com/Arabinda07",
+        "https://www.linkedin.com/in/robin0607saha"
+      ],
+      "knowsAbout": [
+        "Business intelligence",
         "Power BI",
         "SQL",
-        "Python",
-        "DAX",
-        "Power Query",
-        "Data visualization",
-        "Data analysis",
-        "Business Intelligence",
-        "Dashboard development",
-        "Tableau",
-        "Looker Studio",
-        "Pandas",
-        "NumPy",
-        "Plotly",
-        "Matplotlib",
-        "Excel",
-        "Google Sheets",
         "PostgreSQL",
-        "MySQL",
-        "SQL Server",
-        "ETL",
-        "React",
-        "Tailwind CSS",
-        "Supabase",
-        "Vercel"
+        "Python",
+        "Pandas",
+        "Assessment analytics",
+        "School programs"
       ]
     },
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Lakshmikumaran & Sridharan",
-      "url": "https://lkslaw.com"
+    {
+      "@type": "WebSite",
+      "@id": "https://arabinda07.github.io/#website",
+      "url": "https://arabinda07.github.io/",
+      "name": "Arabinda Saha",
+      "description": "Arabinda Saha, Data Analyst & BI Consultant in Durgapur, India. Dashboards, school programs, independent apps and a personal shelf of films, TV series and books.",
+      "publisher": {
+        "@id": "https://arabinda07.github.io/#person"
+      },
+      "inLanguage": "en-IN"
     },
-    "email": "robinsaha434@gmail.com",
-    "sameAs": [
-      "https://github.com/Arabinda07",
-      "https://www.linkedin.com/in/robin0607saha"
-    ],
-    "knowsAbout": [
-      "Data analysis",
-      "Business intelligence",
-      "Power BI",
-      "SQL",
-      "Python",
-      "Data visualization",
-      "Dashboard development",
-      "DAX",
-      "Power Query",
-      "Tableau",
-      "Looker Studio",
-      "Business data analysis",
-      "Analytics consulting",
-      "Management dashboards",
-      "Trackers",
-      "Education analytics",
-      "Assessment analytics",
-      "Pandas",
-      "NumPy",
-      "Plotly",
-      "Matplotlib",
-      "Excel",
-      "Google Sheets",
-      "MySQL",
-      "PostgreSQL",
-      "SQL Server",
-      "BigQuery",
-      "ETL",
-      "React",
-      "Supabase",
-      "Tailwind CSS",
-      "Vercel",
-      "GitHub"
-    ]
-  },
-  {
-    "@type": "WebSite",
-    "@id": "https://arabinda07.github.io/#website",
-    "url": "https://arabinda07.github.io/",
-    "name": "Arabinda Saha",
-    "description": "Portfolio of Arabinda Saha, Data Analyst and BI Consultant in India. Power BI dashboards, SQL/Python analytics, education analytics, and independent web products.",
-    "publisher": {
-      "@id": "https://arabinda07.github.io/#person"
+    {
+      "@type": "ProfilePage",
+      "@id": "https://arabinda07.github.io/#profile",
+      "url": "https://arabinda07.github.io/",
+      "mainEntity": {
+        "@id": "https://arabinda07.github.io/#person"
+      },
+      "isPartOf": {
+        "@id": "https://arabinda07.github.io/#website"
+      },
+      "inLanguage": "en-IN"
     },
-    "inLanguage": "en",
-    "dateModified": "2026-12-28T21:00:00+05:30"
-  },
-  {
-    "@type": "ProfilePage",
-    "@id": "https://arabinda07.github.io/#profile",
-    "url": "https://arabinda07.github.io/",
-    "name": "Arabinda Saha - Data Analyst, BI & Dashboards",
-    "description": "Profile page for Arabinda Saha, Data Analyst and BI Consultant in India (Data Consultant at Lakshmikumaran & Sridharan). Power BI dashboards, SQL/Python analytics, education analytics, and independent web products.",
-    "mainEntity": {
-      "@id": "https://arabinda07.github.io/#person"
-    },
-    "isPartOf": {
-      "@id": "https://arabinda07.github.io/#website"
-    },
-    "inLanguage": "en",
-    "dateModified": "2026-12-28T21:00:00+05:30"
-  },
-  {
-    "@type": "ItemList",
-    "@id": "https://arabinda07.github.io/work/#selected-work",
-    "name": "Selected work examples",
-    "itemListElement": [
-      {
-        "@type": "CreativeWork",
-        "position": 1,
-        "name": "Competitive Edge - Diagnostic Assessment Analytics",
-        "description": "Diagnostic assessment analytics work using Bloom's taxonomy and LOTS-HOTS classification across about 1,000 students and about 10 schools, helping teachers see where learning was breaking down and why."
-      },
-      {
-        "@type": "CreativeWork",
-        "position": 2,
-        "name": "LKS Internal Performance Dashboard Work",
-        "description": "Internal dashboard work described at a functional level, covering matter/case performance, revenue indicators, lawyer-level performance indicators, and leadership review."
-      },
-      {
-        "@type": "CreativeWork",
-        "position": 3,
-        "name": "Career Assessment Tool",
-        "description": "Career assessment workflow piloted with 500+ students from Classes 9-12 at KV Kharagpur."
-      },
-      {
-        "@type": "CreativeWork",
-        "position": 4,
-        "name": "Stellar Space Quiz",
-        "description": "ISRO merchandise-partnered National Space Day quiz reaching 600+ schools across 6 states through outreach, coordination, participation tracking, and event execution."
-      },
-      {
-        "@type": "CreativeWork",
-        "position": 5,
-        "name": "School Programs, STEM & LMS Work",
-        "description": "School-program operations across 5+ partner schools, 1,500+ students, and 60+ teachers, covering PM SHRI, LMS, STEM, robotics, classroom-learning, and documentation workflows."
-      },
-      {
-        "@type": "SoftwareApplication",
-        "position": 6,
-        "name": "Shubho Biye: Bengali Wedding Planner",
-        "applicationCategory": "LifestyleApplication",
-        "operatingSystem": "Web",
-        "url": "https://dulhan-dream-desk.vercel.app/",
-        "image": "https://arabinda07.github.io/assets/work-photos/optimized/shubho-biye/01-shubho-biye-cover.webp",
-        "description": "Live collaborative Bengali wedding planner for families, covering ritual timelines, checklists, vendor budgets with GST tracking, QR guest passes, RSVP links, and a shagun ledger."
-      },
-      {
-        "@type": "SoftwareApplication",
-        "position": 7,
-        "name": "Reflections: Private Writing Journal",
-        "applicationCategory": "LifestyleApplication",
-        "operatingSystem": ["Web", "Android"],
-        "url": "https://www.reflections-sanctuary.space/",
-        "installUrl": "https://play.google.com/store/apps/details?id=com.arabinda.reflections",
-        "image": "https://arabinda07.github.io/assets/work-photos/optimized/reflections/01-reflections-cover.webp",
-        "sameAs": [
-          "https://play.google.com/store/apps/details?id=com.arabinda.reflections"
-        ],
-        "description": "Live private writing journal on web and Google Play with client-side AES-256 encryption, offline-first sync, and on-device vector search."
-      },
-      {
-        "@type": "SoftwareApplication",
-        "position": 8,
-        "name": "Parichay: Private Intro Page Studio",
-        "applicationCategory": "WebApplication",
-        "operatingSystem": "Web",
-        "url": "https://parichay-your-story.vercel.app/",
-        "description": "Live privacy-first intro page tool that lets you decide exactly what someone sees about you before a meeting, a collaboration, or a difficult conversation."
-      },
-      {
-        "@type": "SoftwareApplication",
-        "position": 9,
-        "name": "Study App: Guided Online Tuition Platform",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web",
-        "url": "https://stem-classes.vercel.app/",
-        "image": "https://arabinda07.github.io/assets/work-photos/optimized/study-app/01-study-app-cover.webp",
-        "description": "Live private web app for guided online Maths and Science tuition, combining weekly class plans, structured study notes, doubts and syllabus tracking, and 30-mark ICSE assessments with misconception diagnostics."
-      }
-    ]
-  }
-]
-  }
+    {
+      "@type": "ItemList",
+      "@id": "https://arabinda07.github.io/work/#selected-work",
+      "name": "Selected work examples",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://arabinda07.github.io/work/#dashboards",
+          "item": {
+            "@type": "CreativeWork",
+            "name": "LKS Internal Performance Dashboard Work",
+            "description": "Automated quarterly reporting on billing, cases and attorney allocations using PostgreSQL, Python, Pandas and Power BI.",
+            "url": "https://arabinda07.github.io/work/#dashboards"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://arabinda07.github.io/work/#competitive-edge",
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Competitive Edge - Diagnostic Assessment Analytics",
+            "description": "Diagnostic assessment analytics work using Bloom's taxonomy and LOTS-HOTS classification across about 1,000 students and about 10 schools, helping teachers see where learning was breaking down and why.",
+            "url": "https://arabinda07.github.io/work/#competitive-edge"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "url": "https://arabinda07.github.io/work/#career-assessment",
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Career Assessment Tool",
+            "description": "Career assessment workflow piloted with 500+ students from Classes 9-12 at KV Kharagpur.",
+            "url": "https://arabinda07.github.io/work/#career-assessment"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "url": "https://arabinda07.github.io/work/#stellar-space-quiz",
+          "item": {
+            "@type": "CreativeWork",
+            "name": "Stellar Space Quiz",
+            "description": "ISRO merchandise-partnered National Space Day quiz reaching 600+ schools across 6 states through outreach, coordination, participation tracking, and event execution.",
+            "url": "https://arabinda07.github.io/work/#stellar-space-quiz"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "url": "https://arabinda07.github.io/work/#school-programs",
+          "item": {
+            "@type": "CreativeWork",
+            "name": "School Programs, STEM & LMS Work",
+            "description": "School-program operations across 5+ partner schools, 1,500+ students, and 60+ teachers, covering PM SHRI, LMS, STEM, robotics, classroom-learning, and documentation workflows.",
+            "url": "https://arabinda07.github.io/work/#school-programs"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "url": "https://arabinda07.github.io/work/#shubho-biye",
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Shubho Biye: Bengali Wedding Planner",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web",
+            "url": "https://dulhan-dream-desk.vercel.app/",
+            "image": "https://arabinda07.github.io/assets/work-photos/optimized/shubho-biye/01-shubho-biye-cover.webp",
+            "description": "Live collaborative Bengali wedding planner for families, covering ritual timelines, checklists, vendor budgets with GST tracking, QR guest passes, RSVP links, and a shagun ledger."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "url": "https://arabinda07.github.io/work/#reflections",
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Reflections: Private Writing Journal",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": [
+              "Web",
+              "Android"
+            ],
+            "url": "https://www.reflections-sanctuary.space/",
+            "installUrl": "https://play.google.com/store/apps/details?id=com.arabinda.reflections",
+            "image": "https://arabinda07.github.io/assets/work-photos/optimized/reflections/01-reflections-cover.webp",
+            "sameAs": [
+              "https://play.google.com/store/apps/details?id=com.arabinda.reflections"
+            ],
+            "description": "Private journal for web and Android with client-side encryption, offline-first sync and on-device search."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "url": "https://arabinda07.github.io/work/#study-app",
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Study App: Guided Online Tuition Platform",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "url": "https://stem-classes.vercel.app/",
+            "image": "https://arabinda07.github.io/assets/work-photos/optimized/study-app/01-study-app-cover.webp",
+            "description": "Live private web app for guided online Maths and Science tuition, combining weekly class plans, structured study notes, doubts and syllabus tracking, and 30-mark ICSE assessments with misconception diagnostics."
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "url": "https://arabinda07.github.io/work/#parichay",
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Parichay: Private Intro Page Studio",
+            "applicationCategory": "WebApplication",
+            "operatingSystem": "Web",
+            "url": "https://parichay-your-story.vercel.app/",
+            "description": "Live privacy-first intro page tool that lets you decide exactly what someone sees about you before a meeting, a collaboration, or a difficult conversation."
+          }
+        }
+      ]
+    }
+  ]
+}
