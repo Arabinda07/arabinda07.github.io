@@ -10,7 +10,7 @@ interface Props {
 }
 const { path, title, description, graph, empty, art, artHeight, artLabel, caption, shareAlt } = Astro.props;
 import { preview as sharePreview } from './share-preview.mjs';
-const preview = (channel: 'og' | 'x') => sharePreview(art, channel);
+const preview = (channel: 'og' | 'x') => sharePreview(art, channel, Astro.site);
 const image = preview('og');
 const home = path === '/', url = new URL(path, Astro.site).href, Name = home ? 'h1' : 'p';
 const entities = graph?.map(item => ('@type' in item && item['@type'] === 'ProfilePage')
